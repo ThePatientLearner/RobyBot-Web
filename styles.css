@@ -121,7 +121,8 @@ kbd, p code, summary code {
 .swap, .eco { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 18px 0 15px; border: 1px solid var(--line-2); border-radius: 999px; background: rgba(12, 28, 46, .86); color: var(--text); font-size: 1rem; font-weight: 650; box-shadow: var(--shine), 0 14px 34px -18px #000; }
 .swap svg, .eco svg { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--teal); stroke-width: 1.800; stroke-linecap: round; stroke-linejoin: round; }
 .swap svg { animation: swap-turn 10s cubic-bezier(.5, 0, .2, 1) infinite; }
-.swap-roll { display: block; height: 26px; overflow: hidden; text-align: left; }
+.swap-roll { display: block; height: 26px; margin: 0 -10px; padding: 0 10px; overflow: hidden; text-align: left; }
+.swap .demo-dot { box-shadow: 0 0 7px var(--pc); }
 .swap-track { display: block; animation: swap-roll 10s cubic-bezier(.6, 0, .2, 1) infinite; }
 .swap-track > span { display: flex; align-items: center; gap: 9px; height: 26px; min-width: 96px; color: var(--pc); white-space: nowrap; }
 @keyframes swap-roll { 0%, 20% { transform: translateY(0); } 25%, 45% { transform: translateY(-26px); } 50%, 70% { transform: translateY(-52px); } 75%, 95% { transform: translateY(-78px); } 100% { transform: translateY(-104px); } }
