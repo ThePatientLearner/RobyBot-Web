@@ -1,0 +1,221 @@
+// Web de RobyBot: busca la última versión publicada, prepara las descargas y, al descargar,
+// da las gracias con los pasos de instalación y el botón de donativo.
+(() => {
+  const cfg = window.ROBYBOT || {}
+  const repo = cfg.repo || 'ThePatientLearner/Robby-descargas'
+  const releasesPage = `https://github.com/${repo}/releases/latest`
+  const $ = (sel, root = document) => root.querySelector(sel)
+  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)]
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+  document.documentElement.classList.add('js')
+
+  // ── Qué equipo es ────────────────────────────────────────────────────────
+  function detectOS() {
+    const ua = navigator.userAgent || ''
+    const platform = navigator.userAgentData?.platform || navigator.platform || ''
+    if (/Android|iPhone|iPad|iPod/i.test(ua) || (/Mac/i.test(platform) && navigator.maxTouchPoints > 1)) return null
+    if (/Mac/i.test(platform)) return 'mac'
+    if (/Win/i.test(platform)) return 'win'
+    return null
+  }
+  const os = detectOS()
+  const OS_NAME = { mac: 'Mac', win: 'Windows' }
+  const downloads = { mac: null, win: null } // { url, name, size }
+
+  // ── Última versión (API pública de GitHub; se guarda diez minutos) ───────
+  const megas = bytes => `${Math.round(bytes / 1048576)} MB`
+  const day = iso => new Date(iso).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })
+
+  async function latestRelease() {
+    const key = `robybot-release:${repo}`
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(key) || 'null')
+      if (saved && Date.now() - saved.at < 600000) return saved.data
+    } catch {}
+    const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } })
+    if (!res.ok) throw new Error(`GitHub respondió ${res.status}`)
+    const json = await res.json()
+    const data = {
+      version: String(json.tag_name || '').replace(/^v/, ''),
+      date: json.published_at,
+      notes: String(json.body || '').trim(),
+      assets: (json.assets || []).map(a => ({ name: a.name, size: a.size, url: a.browser_download_url }))
+    }
+    try { sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), data })) } catch {}
+    return data
+  }
+
+  // Solo se aceptan direcciones del propio repositorio de descargas.
+  const trusted = url => typeof url === 'string' && url.startsWith(`https://github.com/${repo}/releases/download/`)
+  const pick = (assets, ...patterns) => {
+    for (const pattern of patterns) {
+      const found = assets.find(a => pattern.test(a.name) && trusted(a.url))
+      if (found) return found
+    }
+    return null
+  }
+
+  function showRelease(release) {
+    downloads.mac = pick(release.assets, /mac-arm64\.dmg$/i, /mac-arm64\.zip$/i)
+    downloads.win = pick(release.assets, /win-x64\.(exe|msi)$/i, /win-x64\.zip$/i)
+    if (!release.version) return
+    $$('[data-version]').forEach(el => (el.textContent = `v${release.version}`))
+    $$('[data-version-line]').forEach(el => (el.textContent = `Versión ${release.version}${release.date ? ` · ${day(release.date)}` : ''}`))
+    const notes = release.notes.split(/\r?\n/).find(line => line.trim())?.replace(/^[#*\-\s]+/, '').trim()
+    const notesEl = $('[data-release-notes]')
+    if (notesEl && notes) notesEl.textContent = `Novedad de esta versión: ${notes.length > 220 ? `${notes.slice(0, 217)}…` : notes}`
+    for (const key of ['mac', 'win']) {
+      const file = downloads[key]
+      if (!file) continue
+      $$(`[data-download="${key}"]`).forEach(a => (a.href = file.url))
+      const meta = $(`[data-meta="${key}"]`)
+      if (meta) meta.textContent = `${file.name.split('.').pop().toLowerCase() === 'dmg' ? 'Instalador .dmg' : 'Archivo .zip'} · ${megas(file.size)} · v${release.version}`
+    }
+  }
+
+  // ── Botones de descarga ──────────────────────────────────────────────────
+  if (os) {
+    $$('[data-download-label]').forEach(el => (el.textContent = `Descargar gratis para ${OS_NAME[os]}`))
+    const mine = $(`.dl[data-os="${os}"]`)
+    if (mine) {
+      mine.classList.add('mine')
+      $('.dl-tag', mine).hidden = false
+    }
+  }
+
+  const STEPS = {
+    mac: [
+      'Abre el archivo .dmg y arrastra RobyBot a la carpeta Aplicaciones.',
+      'Abre RobyBot. La primera vez macOS avisará: ve a Ajustes del Sistema → Privacidad y seguridad y pulsa «Abrir igualmente».',
+      'Conecta tu IA en Ajustes → Proveedores y crea tu primer bot.'
+    ],
+    win: [
+      'Descomprime el .zip entero en una carpeta.',
+      'Abre RobyBot.exe. Si sale «Windows protegió su PC», pulsa «Más información» → «Ejecutar de todas formas».',
+      'Conecta tu IA en Ajustes → Proveedores y crea tu primer bot.'
+    ]
+  }
+  const thanks = $('#thanks')
+
+  function openThanks(key, url) {
+    const file = downloads[key]
+    $('#thanks-file').textContent = file ? `${file.name} · ${megas(file.size)}` : `RobyBot para ${OS_NAME[key]}`
+    $('#thanks-steps').replaceChildren(...STEPS[key].map(text => Object.assign(document.createElement('li'), { textContent: text })))
+    const retry = $('#thanks-retry')
+    retry.href = url
+    if (!file) Object.assign(retry, { target: '_blank', rel: 'noopener' })
+    if (typeof thanks.showModal === 'function' && !thanks.open) thanks.showModal()
+  }
+
+  function startDownload(key, link, event) {
+    const file = downloads[key]
+    const url = file ? file.url : releasesPage
+    if (file) {
+      // GitHub sirve el instalable como descarga: la página se queda donde está.
+      if (link.dataset.download === 'auto') {
+        event.preventDefault()
+        location.href = url
+      }
+    } else {
+      // Sin datos de la versión (sin conexión con GitHub): se abre la página de versiones aparte.
+      event.preventDefault()
+      window.open(url, '_blank', 'noopener')
+    }
+    openThanks(key, url)
+  }
+
+  document.addEventListener('click', event => {
+    const link = event.target.closest('[data-download]')
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.button) return
+    const key = link.dataset.download === 'auto' ? os : link.dataset.download
+    if (!key) return // móvil u otro sistema: el enlace baja a la sección de descargas
+    startDownload(key, link, event)
+  })
+
+  // Vista previa del aviso sin descargar nada: añade ?aviso=mac o ?aviso=win a la dirección.
+  const preview = new URLSearchParams(location.search).get('aviso')
+  latestRelease().then(showRelease).catch(() => {
+    $$('[data-version-line]').forEach(el => (el.textContent = 'Siempre la última versión'))
+  }).finally(() => {
+    if (STEPS[preview]) openThanks(preview, downloads[preview]?.url || releasesPage)
+  })
+
+  // ── Donativos ────────────────────────────────────────────────────────────
+  const donateUrl = /^https:\/\//.test(cfg.donateUrl || '') ? cfg.donateUrl : ''
+  let toastTimer
+  function toast(text) {
+    let el = $('.toast')
+    if (!el) {
+      el = Object.assign(document.createElement('div'), { className: 'toast' })
+      el.setAttribute('role', 'status')
+      document.body.append(el)
+    }
+    el.textContent = text
+    // Dentro del aviso abierto para que no quede tapado por él.
+    ;(thanks.open ? thanks : document.body).append(el)
+    requestAnimationFrame(() => el.classList.add('show'))
+    clearTimeout(toastTimer)
+    toastTimer = setTimeout(() => el.classList.remove('show'), 3600)
+  }
+  $$('[data-donate]').forEach(link => {
+    if (donateUrl) Object.assign(link, { href: donateUrl, target: '_blank', rel: 'noopener' })
+    else if (link.closest('.nav, .footer')) link.addEventListener('click', () => { const faq = $('#donar'); if (faq) faq.open = true })
+    else link.addEventListener('click', event => { event.preventDefault(); toast('Los donativos estarán disponibles muy pronto. ¡Gracias por querer ayudar!') })
+  })
+
+  // ── Niveles de permiso ───────────────────────────────────────────────────
+  const LEVELS = [
+    { text: 'Un chat y nada más. El bot no toca tu equipo.', items: [['no', 'Sin archivos'], ['no', 'Sin comandos'], ['no', 'Sin navegador'], ['ok', 'Ideal para pensar, escribir y preguntar']] },
+    { text: 'Puede mirar, pero te pregunta antes de cambiar nada.', items: [['ok', 'Lee archivos y navega'], ['ask', 'Pide permiso para editar archivos'], ['ask', 'Pide permiso para ejecutar comandos'], ['ask', 'Pide permiso para actuar en webs']] },
+    { text: 'Trabaja libre dentro de su carpeta y pregunta lo demás.', items: [['ok', 'Edita los archivos de su carpeta'], ['ok', 'Lee y navega'], ['ask', 'Pide permiso para comandos'], ['ask', 'Pide permiso fuera de su carpeta']] },
+    { text: 'Avanza solo; un revisor vigila lo delicado.', items: [['ok', 'Lee y edita su carpeta directamente'], ['ok', 'Ejecuta los comandos rutinarios'], ['ask', 'Un revisor comprueba lo no rutinario'], ['ask', 'Te pregunta si hace falta tu decisión']] },
+    { text: 'Autonomía completa, con vigilancia de seguridad.', items: [['ok', 'Edita, compila, prueba y publica'], ['ok', 'Trabaja sin interrumpirte'], ['ask', 'Revisa intrusiones y fugas de datos'], ['ask', 'Vigila el acceso a contraseñas y sesiones']] }
+  ]
+  const tabs = $$('.level-tabs [role="tab"]')
+  function showLevel(index) {
+    const level = LEVELS[index]
+    tabs.forEach((tab, i) => tab.setAttribute('aria-selected', String(i === index)))
+    $('#level-fill').style.width = `${(index + 1) * 20}%`
+    $('#level-text').textContent = level.text
+    $('#level-list').replaceChildren(...level.items.map(([kind, text]) => Object.assign(document.createElement('li'), { className: kind, textContent: text })))
+  }
+  tabs.forEach((tab, i) => tab.addEventListener('click', () => showLevel(i)))
+  if (tabs.length) showLevel(1)
+
+  // ── Movimiento ───────────────────────────────────────────────────────────
+  const nav = $('#nav')
+  const frame = $('.shot-frame')
+  function onScroll() {
+    nav.classList.toggle('stuck', scrollY > 24)
+    if (frame && !calm && innerWidth > 720) {
+      // La captura se endereza según sube por la pantalla.
+      const box = frame.getBoundingClientRect()
+      const progress = Math.min(1, Math.max(0, 1 - (box.top - innerHeight * 0.25) / (innerHeight * 0.6)))
+      frame.style.setProperty('--rx', `${(9 * (1 - progress)).toFixed(2)}deg`)
+    }
+  }
+  addEventListener('scroll', onScroll, { passive: true })
+  onScroll()
+
+  $$('.bento, .trust, .downloads, .faq').forEach(group => $$('.reveal', group).forEach((el, i) => el.style.setProperty('--d', `${Math.min(i, 6) * 70}ms`)))
+  $$('.hero .reveal').forEach((el, i) => el.style.setProperty('--d', `${i * 90}ms`))
+  if ('IntersectionObserver' in window && !calm) {
+    const seen = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        entry.target.classList.add('in')
+        seen.unobserve(entry.target)
+      }
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 })
+    $$('.reveal').forEach(el => seen.observe(el))
+  } else {
+    $$('.reveal').forEach(el => el.classList.add('in'))
+  }
+
+  // Brillo que sigue al puntero en las tarjetas.
+  $$('.card').forEach(card => card.addEventListener('pointermove', event => {
+    const box = card.getBoundingClientRect()
+    card.style.setProperty('--mx', `${event.clientX - box.left}px`)
+    card.style.setProperty('--my', `${event.clientY - box.top}px`)
+  }))
+})()

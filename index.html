@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RobyBot · Tu equipo de bots de IA, gratis y en tu ordenador</title>
+  <meta name="description" content="RobyBot es una app de escritorio totalmente gratis para Mac y Windows: crea bots de IA con memoria, usa Claude, ChatGPT, Gemini o modelos locales y deja que trabajen en tu ordenador con los permisos que tú decidas.">
+  <meta name="theme-color" content="#071120">
+  <meta property="og:title" content="RobyBot · Tu equipo de bots de IA">
+  <meta property="og:description" content="App de escritorio totalmente gratis para Mac y Windows. Varios proveedores de IA, bots con memoria, terminal, navegador y tareas programadas.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/app-1x.jpg">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <div class="sky" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <span class="grid"></span>
+  </div>
+
+  <!-- La cara de Roby, una sola vez: el resto de la página la reutiliza con <use>. -->
+  <svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="roby-g" x1="0" x2="1" y1="0" y2="1">
+        <stop stop-color="#5eead4"/><stop offset="1" stop-color="#38bdf8"/>
+      </linearGradient>
+      <symbol id="roby-mark" viewBox="0 0 48 48">
+        <path d="M24 4v6" stroke="#5eead4" stroke-width="1.7" fill="none"/>
+        <circle cx="24" cy="3" r="1.85" fill="url(#roby-g)"/>
+        <rect x="9" y="8" width="30" height="27" rx="12" fill="none" stroke="url(#roby-g)" stroke-width="2.2"/>
+        <ellipse cx="18.8" cy="19" rx="2.4" ry="3.45" fill="url(#roby-g)"/>
+        <ellipse cx="29.2" cy="19" rx="2.4" ry="3.45" fill="url(#roby-g)"/>
+        <path d="M21.2 24.5q2.8 3 5.6 0" fill="none" stroke="url(#roby-g)" stroke-width="1.55" stroke-linecap="round"/>
+        <circle cx="13" cy="34" r="3.5" fill="url(#roby-g)" stroke="#071120" stroke-width="1.2"/>
+        <circle cx="35" cy="34" r="3.5" fill="url(#roby-g)" stroke="#071120" stroke-width="1.2"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#inicio" aria-label="RobyBot, inicio">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#roby-mark"/></svg>
+      <span>RobyBot</span>
+    </a>
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="#funciones">Funciones</a>
+      <a href="#control">Tú mandas</a>
+      <a href="#gratis">Gratis</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-ghost btn-sm" href="#donar" data-donate>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.600-7.500 10.200-7.500 10.200Z"/></svg>
+        Donar
+      </a>
+      <a class="btn btn-primary btn-sm" href="#descargar">Descargar</a>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- ── Portada ─────────────────────────────────────────────────────── -->
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <p class="pill reveal">
+          <span class="pill-dot"></span>
+          Totalmente gratis · sin registro · sin anuncios
+        </p>
+        <h1 class="reveal">Tu equipo de <span class="grad">bots de IA</span>,<br>trabajando en tu ordenador.</h1>
+        <p class="lead reveal">
+          RobyBot reúne Claude, ChatGPT, Gemini y modelos locales en una sola app de escritorio.
+          Cada bot tiene su memoria, su carpeta y sus permisos: leen tus archivos, navegan, programan tareas
+          y se piden ayuda entre ellos.
+        </p>
+        <div class="hero-cta reveal">
+          <a class="btn btn-primary btn-lg" href="#descargar" data-download="auto">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.500-4.500M12 15l4.500-4.500M5 19.500h14"/></svg>
+            <span data-download-label>Descargar gratis</span>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#funciones">Ver qué hace</a>
+        </div>
+        <p class="hero-meta reveal">
+          <span data-version-line>Última versión</span>
+          <span class="sep">·</span> Mac (Apple Silicon) y Windows
+        </p>
+      </div>
+
+      <div class="hero-roby reveal" aria-hidden="true">
+        <svg class="roby" viewBox="0 0 120 120">
+          <g class="roby-float">
+            <ellipse class="roby-shadow" cx="60" cy="112" rx="26" ry="4"/>
+            <path class="roby-antenna" d="M60 14v15" stroke="#5eead4" stroke-width="3.400" fill="none"/>
+            <circle class="roby-bulb" cx="60" cy="11" r="4.600" fill="url(#roby-g)"/>
+            <rect x="22" y="26" width="76" height="68" rx="30" fill="#0a1a2c" stroke="url(#roby-g)" stroke-width="4.600"/>
+            <g class="roby-eyes" fill="url(#roby-g)">
+              <ellipse cx="46.500" cy="55" rx="6" ry="8.800"/>
+              <ellipse cx="73.500" cy="55" rx="6" ry="8.800"/>
+            </g>
+            <path d="M52.500 69q7.500 8 15 0" fill="none" stroke="url(#roby-g)" stroke-width="3.600" stroke-linecap="round"/>
+            <g class="roby-hand-l"><circle cx="30" cy="94" r="9" fill="url(#roby-g)" stroke="#071120" stroke-width="2.600"/><circle cx="27.500" cy="91" r="2.300" fill="#fff" fill-opacity=".6"/></g>
+            <g class="roby-hand-r"><circle cx="90" cy="94" r="9" fill="url(#roby-g)" stroke="#071120" stroke-width="2.600"/><circle cx="87.500" cy="91" r="2.300" fill="#fff" fill-opacity=".6"/></g>
+          </g>
+        </svg>
+      </div>
+
+      <figure class="shot reveal" id="shot">
+        <div class="shot-frame">
+          <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>RobyBot</span></div>
+          <picture>
+            <source type="image/webp" srcset="assets/app-1x.webp 1040w, assets/app.webp 2080w" sizes="(max-width: 1100px) 94vw, 1040px">
+            <img src="assets/app-1x.jpg" width="1040" height="900" alt="Ventana de RobyBot: a la izquierda la lista de bots y a la derecha una conversación en la que Roby organiza la semana en una tabla." decoding="async">
+          </picture>
+        </div>
+        <figcaption>Captura real de RobyBot. Roby organiza una semana de trabajo.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ── Proveedores ─────────────────────────────────────────────────── -->
+    <section class="providers" aria-label="Proveedores de IA compatibles">
+      <p class="eyebrow">Funciona con la IA que ya usas</p>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Claude</span><span>ChatGPT</span><span>Gemini</span><span>OpenRouter</span><span>Ollama</span><span>DeepSeek</span><span>Mistral</span><span>Groq</span><span>xAI</span><span>MiniMax</span><span>Compatible con OpenAI</span>
+          <span>Claude</span><span>ChatGPT</span><span>Gemini</span><span>OpenRouter</span><span>Ollama</span><span>DeepSeek</span><span>Mistral</span><span>Groq</span><span>xAI</span><span>MiniMax</span><span>Compatible con OpenAI</span>
+        </div>
+      </div>
+      <p class="sr-only">Claude, ChatGPT, Gemini, OpenRouter, Ollama, DeepSeek, Mistral, Groq, xAI, MiniMax y cualquier servicio compatible con OpenAI.</p>
+    </section>
+
+    <!-- ── Funciones ───────────────────────────────────────────────────── -->
+    <section class="section" id="funciones">
+      <header class="section-head reveal">
+        <p class="eyebrow">Funciones</p>
+        <h2>No es un chat. Es un equipo que trabaja.</h2>
+        <p>Creas los bots que necesitas, cada uno con su encargo, y ellos hacen el trabajo en tu equipo mientras tú sigues con lo tuyo.</p>
+      </header>
+
+      <div class="bento">
+        <article class="card card-wide reveal">
+          <div class="card-art art-team" aria-hidden="true">
+            <div class="mini-bot"><svg viewBox="0 0 48 48"><use href="#roby-mark"/></svg><b>Roby</b></div>
+            <div class="talk-dots"><i></i><i></i><i></i></div>
+            <div class="mini-bot amber"><svg viewBox="0 0 48 48"><use href="#roby-mark"/></svg><b>Contable</b></div>
+            <div class="talk-dots"><i></i><i></i><i></i></div>
+            <div class="mini-bot cyan"><svg viewBox="0 0 48 48"><use href="#roby-mark"/></svg><b>Programador</b></div>
+          </div>
+          <h3>Bots que se hablan entre ellos</h3>
+          <p>Menciona a otro bot con <kbd>@</kbd> o deja que se consulten solos cuando lo necesitan. Ves en el chat quién pregunta a quién y qué responde.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-art art-models" aria-hidden="true">
+            <span class="chip on">Claude</span><span class="chip">ChatGPT</span><span class="chip">Gemini</span><span class="chip">Ollama</span>
+          </div>
+          <h3>Todos los modelos, una app</h3>
+          <p>Usa tu suscripción de Claude o ChatGPT, una clave de API o un modelo local. Cambia de motor a mitad de conversación sin perder el hilo.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-art art-memory" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <h3>Memoria propia</h3>
+          <p>Cada bot recuerda lo que importa entre conversaciones. Tú puedes leer y corregir lo que ha guardado.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-art art-term" aria-hidden="true">
+            <code><b>$</b> npm test</code>
+            <code class="ok">161 pruebas · todo bien</code>
+            <code><b>$</b> <i class="caret"></i></code>
+          </div>
+          <h3>Terminal, navegador y archivos</h3>
+          <p>Paneles integrados al lado del chat. El bot ejecuta comandos, abre webs, lee y edita los archivos de su carpeta.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-art art-tasks" aria-hidden="true">
+            <div><i></i>Resumen del correo<b>08:00</b></div>
+            <div><i></i>Copia de seguridad<b>Viernes</b></div>
+            <div><i></i>Revisar facturas<b>Día 1</b></div>
+          </div>
+          <h3>Tareas programadas</h3>
+          <p>Deja un encargo con horario: cada día, cada cierto tiempo o una sola vez. Al terminar te llega un aviso.</p>
+        </article>
+
+        <article class="card card-wide reveal">
+          <div class="card-art art-diff" aria-hidden="true">
+            <code class="add">+ const total = lineas.reduce(sumar, 0)</code>
+            <code class="del">- let total = 0</code>
+            <code class="add">+ return formatear(total)</code>
+            <span class="undo">Deshacer</span>
+          </div>
+          <h3>Cada cambio, a la vista y con vuelta atrás</h3>
+          <p>Al terminar una respuesta ves qué archivos tocó el bot, línea a línea. Un botón deshace todo y otro lo rehace.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-art art-screen" aria-hidden="true"><span class="cursor"></span></div>
+          <h3>Maneja el ordenador</h3>
+          <p>Si se lo permites, el bot ve la pantalla y usa ratón y teclado en cualquier aplicación. Un atajo lo para todo al instante.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-art art-phone" aria-hidden="true"><span></span></div>
+          <h3>También desde el móvil</h3>
+          <p>Sigue las conversaciones de tus bots desde el teléfono o la tableta, conectado a tu propio equipo.</p>
+        </article>
+
+        <article class="card card-wide reveal">
+          <div class="card-art art-voice" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <h3>Voz</h3>
+          <p>Dicta tus mensajes en lugar de escribirlos y escucha las respuestas en alto, una a una o todas seguidas.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── Permisos ────────────────────────────────────────────────────── -->
+    <section class="section" id="control">
+      <header class="section-head reveal">
+        <p class="eyebrow">Tú mandas</p>
+        <h2>Decides cuánto puede hacer cada bot.</h2>
+        <p>Cinco niveles, de solo conversar a trabajar con autonomía. Se cambian en un clic desde el cuadro de texto.</p>
+      </header>
+
+      <div class="levels reveal">
+        <div class="level-tabs" role="tablist" aria-label="Niveles de permiso">
+          <button role="tab" aria-selected="false" data-level="0">Solo conversar</button>
+          <button role="tab" aria-selected="true" data-level="1">Preguntar antes</button>
+          <button role="tab" aria-selected="false" data-level="2">Editar su carpeta</button>
+          <button role="tab" aria-selected="false" data-level="3">Bastante permisivo</button>
+          <button role="tab" aria-selected="false" data-level="4">Todo permitido</button>
+        </div>
+        <div class="level-body" role="tabpanel" aria-live="polite">
+          <div class="level-meter" aria-hidden="true"><span id="level-fill"></span></div>
+          <p class="level-text" id="level-text"></p>
+          <ul class="level-list" id="level-list"></ul>
+        </div>
+      </div>
+
+      <div class="trust">
+        <article class="reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.500 6v5.500c0 4.600 3.200 8 7.500 9.500 4.300-1.500 7.500-4.900 7.500-9.500V6L12 3Z"/><path d="m9 12 2.200 2.200L15.200 10"/></svg>
+          <h3>Secretos protegidos</h3>
+          <p>Claves SSH, archivos <code>.env</code>, credenciales y perfiles de navegador: leerlos pide permiso siempre.</p>
+        </article>
+        <article class="reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.500" y="10.500" width="15" height="10" rx="2.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></svg>
+          <h3>Claves cifradas</h3>
+          <p>Las claves de API se guardan cifradas con el almacén seguro de tu sistema, no en texto plano.</p>
+        </article>
+        <article class="reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 12a7.500 7.500 0 0 1 12.800-5.300L19.500 9M19.500 4.500V9H15"/><path d="M19.500 12a7.500 7.500 0 0 1-12.800 5.300L4.500 15M4.500 19.500V15H9"/></svg>
+          <h3>Actualizaciones firmadas</h3>
+          <p>RobyBot se actualiza solo y solo instala versiones con firma válida y la huella correcta del archivo.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── Gratis ──────────────────────────────────────────────────────── -->
+    <section class="section" id="gratis">
+      <div class="free reveal">
+        <div class="free-copy">
+          <p class="eyebrow">Precio</p>
+          <h2><span class="grad">0 €.</span> Totalmente gratis.</h2>
+          <p>RobyBot no cuesta nada: ni la descarga, ni las funciones, ni las actualizaciones. No hay versión de pago ni registro.</p>
+          <ul class="ticks">
+            <li>Todas las funciones, sin límites ni planes</li>
+            <li>Sin crear cuenta en RobyBot</li>
+            <li>Sin anuncios</li>
+            <li>Actualizaciones incluidas</li>
+          </ul>
+        </div>
+        <aside class="free-note">
+          <h3>¿Y la IA?</h3>
+          <p>La pones tú, con lo que ya tengas:</p>
+          <ul>
+            <li><b>Tu suscripción</b> de Claude o ChatGPT</li>
+            <li><b>Una clave de API</b> de cualquier proveedor (pago por uso al proveedor)</li>
+            <li><b>Un modelo local</b> con Ollama, que también es gratis</li>
+          </ul>
+          <p class="fine">RobyBot no cobra ni intermedia: hablas directamente con el proveedor que elijas.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ── Descarga ────────────────────────────────────────────────────── -->
+    <section class="section" id="descargar">
+      <header class="section-head reveal">
+        <p class="eyebrow">Descarga</p>
+        <h2>Descarga RobyBot <span class="grad" data-version>gratis</span></h2>
+        <p data-release-notes>Siempre la última versión publicada.</p>
+      </header>
+
+      <div class="downloads">
+        <article class="dl reveal" data-os="mac">
+          <span class="dl-tag" hidden>Tu equipo</span>
+          <svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="12" rx="2"/><path d="M8.500 20h7M12 16.500V20"/></svg>
+          <h3>Mac</h3>
+          <p class="dl-req">Apple Silicon (M1 o posterior)</p>
+          <a class="btn btn-primary btn-lg" href="https://github.com/ThePatientLearner/Robby-descargas/releases/latest" data-download="mac">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.500-4.500M12 15l4.500-4.500M5 19.500h14"/></svg>
+            Descargar para Mac
+          </a>
+          <p class="dl-meta" data-meta="mac">Instalador .dmg</p>
+        </article>
+
+        <article class="dl reveal" data-os="win">
+          <span class="dl-tag" hidden>Tu equipo</span>
+          <svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 6.200 10.500 5v6.500h-7V6.200Zm8.500-1.400L20.500 3.500v8H12V4.800ZM3.500 12.500h7V19l-7-1.200v-5.300Zm8.500 0h8.500v8L12 19.200v-6.700Z"/></svg>
+          <h3>Windows <small>beta</small></h3>
+          <p class="dl-req">Windows 10 u 11, 64 bits</p>
+          <a class="btn btn-primary btn-lg" href="https://github.com/ThePatientLearner/Robby-descargas/releases/latest" data-download="win">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.500-4.500M12 15l4.500-4.500M5 19.500h14"/></svg>
+            Descargar para Windows
+          </a>
+          <p class="dl-meta" data-meta="win">Archivo .zip</p>
+        </article>
+      </div>
+
+      <p class="dl-foot reveal">
+        ¿Buscas otra versión? Están todas en la
+        <a href="https://github.com/ThePatientLearner/Robby-descargas/releases" rel="noopener">página de versiones</a>.
+      </p>
+    </section>
+
+    <!-- ── Preguntas ───────────────────────────────────────────────────── -->
+    <section class="section" id="preguntas">
+      <header class="section-head reveal">
+        <p class="eyebrow">Preguntas</p>
+        <h2>Lo que suele preguntarse</h2>
+      </header>
+      <div class="faq">
+        <details class="reveal" open>
+          <summary>¿De verdad es gratis?</summary>
+          <p>Sí. La app completa es gratuita, sin planes de pago ni registro. Lo único que puede costar dinero es la IA que conectes, y eso lo pagas (o no) directamente a tu proveedor: una suscripción que ya tengas, una clave de API o un modelo local gratuito con Ollama.</p>
+        </details>
+        <details class="reveal">
+          <summary>¿Qué necesito para usarla?</summary>
+          <p>Un Mac con Apple Silicon (M1 o posterior) o un PC con Windows 10 u 11 de 64 bits. Para los bots con suscripción hace falta tener instalado y con la sesión iniciada Claude Code (<code>claude</code>) o Codex (<code>codex</code>); los bots por API solo necesitan la clave.</p>
+        </details>
+        <details class="reveal">
+          <summary>Mi sistema avisa al abrirla. ¿Es normal?</summary>
+          <p>Sí. RobyBot todavía no lleva la firma de pago de Apple ni de Microsoft, así que el sistema avisa la primera vez.</p>
+          <p><b>En Mac:</b> ábrela, ve a Ajustes del Sistema → Privacidad y seguridad, baja hasta el aviso de RobyBot y pulsa «Abrir igualmente».<br><b>En Windows:</b> en «Windows protegió su PC», pulsa «Más información» → «Ejecutar de todas formas».</p>
+        </details>
+        <details class="reveal">
+          <summary>¿Dónde se guardan mis conversaciones?</summary>
+          <p>En tu equipo. Los bots, sus memorias y las conversaciones se guardan en una carpeta local. Lo que escribes se envía únicamente al proveedor de IA que hayas elegido para ese bot; con un modelo local, no sale de tu ordenador.</p>
+        </details>
+        <details class="reveal">
+          <summary>¿Se actualiza sola?</summary>
+          <p>Sí. RobyBot comprueba si hay una versión nueva al arrancar y cada pocas horas, y la instala al reiniciar. Solo acepta versiones con firma válida; tus datos no se tocan.</p>
+        </details>
+        <details class="reveal" id="donar">
+          <summary>¿Para qué sirven los donativos?</summary>
+          <p>RobyBot es gratis y lo va a seguir siendo. Si te ahorra tiempo, un donativo ayuda a mantener el desarrollo y a pagar las firmas oficiales de Apple y Microsoft. Es voluntario: la app funciona igual lo hagas o no.</p>
+          <p><a class="btn btn-amber" href="#donar" data-donate>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7.600a4.300 4.300 0 0 1 7.500 2.700c0 5.600-7.500 10.200-7.500 10.200Z"/></svg>
+            Hacer un donativo</a></p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ── Cierre ──────────────────────────────────────────────────────── -->
+    <section class="closing reveal">
+      <svg class="closing-mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#roby-mark"/></svg>
+      <h2>Pon a tus bots a trabajar.</h2>
+      <p>Gratis, en tu ordenador y con la IA que tú elijas.</p>
+      <a class="btn btn-primary btn-lg" href="#descargar" data-download="auto">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.500-4.500M12 15l4.500-4.500M5 19.500h14"/></svg>
+        <span data-download-label>Descargar gratis</span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand" href="#inicio">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#roby-mark"/></svg>
+      <span>RobyBot</span>
+    </a>
+    <nav aria-label="Pie">
+      <a href="#funciones">Funciones</a>
+      <a href="#descargar">Descargar</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="#donar" data-donate>Donar</a>
+    </nav>
+    <p>Claude, ChatGPT, Gemini y el resto de nombres son marcas de sus propietarios. RobyBot es una app independiente.</p>
+  </footer>
+
+  <!-- ── Aviso al descargar: gracias + donativo ────────────────────────── -->
+  <dialog class="modal" id="thanks" aria-labelledby="thanks-title">
+    <form method="dialog"><button class="modal-x" aria-label="Cerrar">×</button></form>
+    <div class="modal-roby" aria-hidden="true">
+      <svg viewBox="0 0 120 130">
+        <path d="M60 14v15" stroke="#5eead4" stroke-width="3.400" fill="none"/>
+        <circle cx="60" cy="11" r="4.600" fill="url(#roby-g)"/>
+        <rect x="22" y="26" width="76" height="68" rx="30" fill="#0a1a2c" stroke="url(#roby-g)" stroke-width="4.600"/>
+        <g fill="url(#roby-g)"><ellipse cx="46.500" cy="55" rx="6" ry="8.800"/><ellipse cx="73.500" cy="55" rx="6" ry="8.800"/></g>
+        <path d="M52.500 69q7.500 8 15 0" fill="none" stroke="url(#roby-g)" stroke-width="3.600" stroke-linecap="round"/>
+        <g class="wave"><circle cx="106" cy="46" r="9" fill="url(#roby-g)" stroke="#071120" stroke-width="2.600"/><circle cx="103.500" cy="43" r="2.300" fill="#fff" fill-opacity=".6"/></g>
+        <circle cx="30" cy="94" r="9" fill="url(#roby-g)" stroke="#071120" stroke-width="2.600"/>
+        <g class="arrow" stroke="#f5b454" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M60 104v18m0 0-7-7m7 7 7-7"/></g>
+      </svg>
+    </div>
+    <h2 id="thanks-title">¡Gracias! Tu descarga ha empezado</h2>
+    <p class="modal-file" id="thanks-file"></p>
+    <ol class="modal-steps" id="thanks-steps"></ol>
+    <div class="modal-donate">
+      <p><b>RobyBot es gratis y lo seguirá siendo.</b> Si te resulta útil, un donativo ayuda a mantenerlo vivo. Es totalmente voluntario.</p>
+      <a class="btn btn-amber btn-lg" href="#donar" data-donate>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7.600a4.300 4.300 0 0 1 7.500 2.700c0 5.600-7.500 10.200-7.500 10.200Z"/></svg>
+        Hacer un donativo
+      </a>
+      <form method="dialog"><button class="btn btn-ghost">Ahora no, gracias</button></form>
+    </div>
+    <p class="modal-retry">¿No ha empezado? <a id="thanks-retry" href="#">Descárgalo desde aquí</a>.</p>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
