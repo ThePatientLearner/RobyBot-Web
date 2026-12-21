@@ -218,4 +218,87 @@
     card.style.setProperty('--mx', `${event.clientX - box.left}px`)
     card.style.setProperty('--my', `${event.clientY - box.top}px`)
   }))
+
+  // ── Demostración: la misma conversación cambia de proveedor de IA ────────
+  const demo = $('#demo')
+  if (demo) {
+    const body = $('#demo-body')
+    const NAMES = { claude: 'Claude', gpt: 'ChatGPT', gemini: 'Gemini', ollama: 'Ollama · local' }
+    const STEPS_DEMO = [
+      { p: 'claude', ask: 'Resume este contrato en tres puntos.', reply: 'Plazo de 12 meses, pago a 30 días y renovación automática.' },
+      { p: 'gpt', ask: 'Redacta un correo para el cliente con eso.', reply: '«Hola, Marta: te resumo las condiciones del contrato en tres puntos…»' },
+      { p: 'gemini', ask: 'Tradúcelo al inglés.', reply: '“Hi Marta, here is a three-point summary of the contract terms…”' },
+      { p: 'ollama', ask: 'Guárdalo en mis notas.', reply: 'Guardado en tus notas, con un modelo que corre en tu equipo.' }
+    ]
+    const el = (tag, className, text) => Object.assign(document.createElement(tag), { className, textContent: text || '' })
+    const add = node => {
+      body.append(node)
+      while (body.children.length > 7) body.firstElementChild.remove()
+      return node
+    }
+    const botMsg = (p, text) => {
+      const msg = el('div', `demo-msg bot p-${p}`)
+      msg.append(el('em', '', NAMES[p]), el('span', '', text))
+      return msg
+    }
+    const setProvider = p => {
+      demo.dataset.p = p
+      $('#demo-name').textContent = NAMES[p].split(' ·')[0]
+      $$('.demo-menu li', demo).forEach(li => li.classList.toggle('on', li.dataset.p === p))
+    }
+
+    if (calm) {
+      // Sin animaciones: se enseña la conversación ya hecha, con sus cambios de proveedor.
+      for (const step of STEPS_DEMO.slice(0, 3)) add(el('div', 'demo-msg me', step.ask)), add(botMsg(step.p, step.reply))
+      setProvider('gemini')
+    } else {
+      let run = 0 // cada arranque invalida al anterior
+      let visible = false
+      const wait = (ms, id) => new Promise((resolve, reject) => setTimeout(() => (id === run && visible ? resolve() : reject(new Error('parado'))), ms))
+      async function play(id) {
+        body.replaceChildren()
+        setProvider(STEPS_DEMO[0].p)
+        for (;;) {
+          for (const [index, step] of STEPS_DEMO.entries()) {
+            if (index > 0 || body.children.length) {
+              demo.classList.add('picking')
+              await wait(650, id)
+              $$('.demo-menu li', demo).forEach(li => li.classList.toggle('on', li.dataset.p === step.p))
+              await wait(700, id)
+              setProvider(step.p)
+              demo.classList.remove('picking')
+              add(el('div', `demo-switch p-${step.p}`, `Ahora responde ${NAMES[step.p]}`))
+              await wait(650, id)
+            }
+            add(el('div', 'demo-msg me', step.ask))
+            await wait(750, id)
+            const msg = add(botMsg(step.p, ''))
+            const text = msg.lastElementChild
+            const dots = el('span', 'typing')
+            dots.append(el('i'), el('i'), el('i'))
+            text.replaceWith(dots)
+            await wait(1100, id)
+            dots.replaceWith(text)
+            for (let i = 1; i <= step.reply.length; i += 2) {
+              text.textContent = step.reply.slice(0, i + 1)
+              await wait(22, id)
+            }
+            await wait(1700, id)
+          }
+          await wait(1400, id)
+          body.classList.add('clearing')
+          await wait(550, id)
+          body.classList.remove('clearing')
+          body.replaceChildren()
+        }
+      }
+      // Solo corre mientras se ve: al salir de la pantalla se para y al volver empieza de nuevo.
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting
+        run++
+        demo.classList.remove('picking')
+        if (visible) play(run).catch(() => {})
+      }, { threshold: 0.25 }).observe(demo)
+    }
+  }
 })()

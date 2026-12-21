@@ -206,6 +206,42 @@ kbd, p code, summary code {
 .shot img { width: 100%; height: auto; }
 .shot figcaption { margin-top: 18px; color: var(--faint); font-size: .86rem; }
 
+/* ── Demostración: un chat que cambia de proveedor ─────────────────────── */
+.demo-wrap { margin-top: 64px; }
+.demo-title { margin-bottom: 22px; font-size: clamp(1.25rem, 2.4vw, 1.7rem); font-weight: 650; letter-spacing: -.02em; text-wrap: balance; }
+.demo { --pc: #e8956a; position: relative; width: min(720px, 100%); margin: 0 auto; border: 1px solid var(--line-2); border-radius: 24px; background: linear-gradient(170deg, rgba(13, 32, 50, .92), rgba(7, 17, 32, .92)); box-shadow: 0 40px 90px -40px #000, 0 0 0 1px rgba(255, 255, 255, .03), var(--shine); text-align: left; transition: box-shadow .6s ease; }
+.demo::before { content: ''; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; background: radial-gradient(60% 50% at 80% 0%, var(--pc), transparent 70%); opacity: .28; filter: blur(34px); transition: background .6s ease; }
+.demo[data-p='gpt'], .p-gpt { --pc: #6fe0a6; } .demo[data-p='gemini'], .p-gemini { --pc: #7aa7ff; } .demo[data-p='ollama'], .p-ollama { --pc: #d5deea; } .p-claude { --pc: #e8956a; }
+.demo-head { position: relative; z-index: 3; display: flex; align-items: center; gap: 10px; padding: 14px 16px 14px 18px; border-bottom: 1px solid var(--line); }
+.demo-face { width: 30px; height: 30px; }
+.demo-head b { font-weight: 650; }
+.demo-model { position: relative; margin-left: auto; }
+.demo-chip { display: inline-flex; align-items: center; gap: 9px; padding: 8px 12px 8px 13px; border: 1px solid color-mix(in srgb, var(--pc) 55%, transparent); border-radius: 12px; background: color-mix(in srgb, var(--pc) 13%, transparent); font-size: .94rem; font-weight: 650; transition: border-color .4s, background .4s, transform .2s; }
+.demo.picking .demo-chip { transform: scale(.97); }
+.demo-chip svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.600; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s; }
+.demo.picking .demo-chip svg { transform: rotate(180deg); }
+.demo-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--pc); box-shadow: 0 0 10px var(--pc); }
+.demo-menu { position: absolute; right: 0; top: calc(100% + 8px); width: 220px; padding: 6px; border: 1px solid var(--line-2); border-radius: 15px; background: #0d2032; box-shadow: 0 26px 60px -20px #000; opacity: 0; transform: translateY(-8px) scale(.97); transform-origin: 100% 0; pointer-events: none; transition: opacity .25s, transform .25s; }
+.demo.picking .demo-menu { opacity: 1; transform: none; }
+.demo-menu li { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: 10px; color: var(--muted); font-size: .92rem; font-weight: 600; transition: background .2s, color .2s; }
+.demo-menu li[data-p='claude'] { --pc: #e8956a; } .demo-menu li[data-p='gpt'] { --pc: #6fe0a6; } .demo-menu li[data-p='gemini'] { --pc: #7aa7ff; } .demo-menu li[data-p='ollama'] { --pc: #d5deea; }
+.demo-menu small { margin-left: auto; color: var(--faint); font: 400 .7rem var(--mono); }
+.demo-menu li.on { background: color-mix(in srgb, var(--pc) 16%, transparent); color: var(--text); }
+.demo-body { display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; height: 310px; padding: 18px; overflow: hidden; mask-image: linear-gradient(180deg, transparent, #000 16%); }
+.demo-msg { flex: none; max-width: 82%; padding: 10px 15px; border-radius: 17px; font-size: .95rem; line-height: 1.5; animation: demo-in .4s cubic-bezier(.2, .8, .2, 1); }
+.demo-msg.me { align-self: flex-end; border: 1px solid rgba(94, 234, 212, .3); border-bottom-right-radius: 5px; background: linear-gradient(135deg, rgba(94, 234, 212, .18), rgba(56, 189, 248, .12)); }
+.demo-msg.bot { align-self: flex-start; border: 1px solid var(--line-2); border-left: 3px solid var(--pc); border-bottom-left-radius: 5px; background: var(--glass-2); color: var(--muted); }
+.demo-msg.bot em { display: flex; align-items: center; gap: 7px; margin-bottom: 3px; color: var(--pc); font: 500 .72rem var(--mono); font-style: normal; letter-spacing: .04em; text-transform: uppercase; }
+.demo-msg.bot em::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--pc); }
+.demo-msg .typing { animation: none; padding: 5px 0; }
+.demo-msg .typing i { background: var(--pc); }
+.demo-switch { flex: none; align-self: center; display: inline-flex; align-items: center; gap: 8px; padding: 5px 13px; border: 1px dashed color-mix(in srgb, var(--pc) 50%, transparent); border-radius: 999px; color: var(--pc); font: 500 .74rem var(--mono); animation: demo-in .4s cubic-bezier(.2, .8, .2, 1); }
+.demo-body.clearing > * { opacity: 0; transition: opacity .5s; }
+@keyframes demo-in { from { opacity: 0; transform: translateY(12px) scale(.97); } }
+.demo-input { display: flex; align-items: center; gap: 12px; margin: 0 14px 14px; padding: 11px 12px 11px 16px; border: 1px solid var(--line-2); border-radius: 15px; background: rgba(2, 8, 16, .45); color: var(--faint); font-size: .92rem; }
+.demo-input span { flex: 1; }
+.demo-input i { width: 30px; height: 30px; border-radius: 10px; background: var(--grad); opacity: .85; }
+
 /* ── Proveedores ───────────────────────────────────────────────────────── */
 .providers { padding: 56px 0 20px; text-align: center; }
 .eyebrow { color: var(--teal); font: 500 .8rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
@@ -447,6 +483,7 @@ kbd, p code, summary code {
   .bubble { padding: 6px 10px; border-radius: 12px 12px 12px 4px; } .bubble.me { border-radius: 12px 12px 4px 12px; }
   .bubble { max-width: 150px; }
   .bubble.b1 { margin-left: 22px; } .bubble.b2 { margin-left: 6px; } .bubble.b3 { margin-left: 16px; } .bubble.b4 { margin-left: 10px; }
+  .demo-wrap { margin-top: 44px; } .demo-body { height: 290px; padding: 14px; } .demo-msg { max-width: 90%; font-size: .88rem; } .demo-menu { width: 190px; }
   /* En el móvil la captura entera no se lee: se enseña ampliada la parte de la conversación. */
   .shot img { height: 400px; object-fit: cover; object-position: 80% 0; }
   .modal { padding: 28px 20px 20px; }

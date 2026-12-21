@@ -125,6 +125,28 @@
         </p>
       </div>
 
+      <!-- Demostración animada: la misma conversación va cambiando de proveedor de IA. -->
+      <div class="demo-wrap reveal">
+        <p class="demo-title"><span class="grad">Cambia de IA cuando quieras.</span> La conversación sigue donde estaba.</p>
+        <div class="demo" id="demo" data-p="claude" role="img" aria-label="Animación de ejemplo: en una misma conversación con Roby se cambia de Claude a ChatGPT, luego a Gemini y luego a un modelo local, y cada uno sigue el hilo del anterior.">
+          <div class="demo-head" aria-hidden="true">
+            <svg class="demo-face" viewBox="0 0 48 48"><use href="#roby-mark"/></svg>
+            <b>Roby</b>
+            <div class="demo-model">
+              <span class="demo-chip"><i class="demo-dot"></i><span id="demo-name">Claude</span><svg viewBox="0 0 12 12"><path d="m3 4.500 3 3 3-3"/></svg></span>
+              <ul class="demo-menu">
+                <li data-p="claude"><i class="demo-dot"></i>Claude<small>Suscripción</small></li>
+                <li data-p="gpt"><i class="demo-dot"></i>ChatGPT<small>Suscripción</small></li>
+                <li data-p="gemini"><i class="demo-dot"></i>Gemini<small>API</small></li>
+                <li data-p="ollama"><i class="demo-dot"></i>Ollama<small>Local</small></li>
+              </ul>
+            </div>
+          </div>
+          <div class="demo-body" id="demo-body" aria-hidden="true"></div>
+          <div class="demo-input" aria-hidden="true"><span>Escribe a Roby…</span><i></i></div>
+        </div>
+      </div>
+
       <figure class="shot reveal" id="shot">
         <div class="shot-frame">
           <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>RobyBot</span></div>
