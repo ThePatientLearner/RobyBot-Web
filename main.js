@@ -159,7 +159,7 @@
   }
   $$('[data-donate]').forEach(link => {
     if (donateUrl) Object.assign(link, { href: donateUrl, target: '_blank', rel: 'noopener' })
-    else if (link.closest('.nav, .footer')) link.addEventListener('click', () => { const faq = $('#donar'); if (faq) faq.open = true })
+    else if (link.closest('.nav, .footer, .free-thanks')) link.addEventListener('click', () => { const faq = $('#donar'); if (faq) faq.open = true })
     else link.addEventListener('click', event => { event.preventDefault(); toast('Los donativos estarán disponibles muy pronto. ¡Gracias por querer ayudar!') })
   })
 

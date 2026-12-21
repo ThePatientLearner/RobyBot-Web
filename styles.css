@@ -297,6 +297,11 @@ kbd, p code, summary code {
 .free-note li b { color: var(--text); }
 .free-note .fine { margin-top: 16px; font-size: .88rem; color: var(--faint); }
 
+.free-thanks { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 14px 18px; border: 1px solid rgba(245, 180, 84, .3); border-radius: 16px; background: rgba(245, 180, 84, .06); color: var(--muted); font-size: .97rem; }
+.free-thanks svg { width: 20px; height: 20px; flex: none; fill: var(--amber); }
+.free-thanks span { flex: 1 1 260px; }
+.free-thanks a { color: var(--amber); font-weight: 600; text-underline-offset: 3px; }
+
 /* ── Descarga ──────────────────────────────────────────────────────────── */
 .downloads { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; max-width: 860px; margin: 0 auto; }
 .dl { position: relative; display: grid; justify-items: center; gap: 6px; padding: 38px 28px 30px; border: 1px solid var(--line); border-radius: 26px; background: linear-gradient(170deg, var(--glass-2), var(--glass)); box-shadow: var(--shine); text-align: center; transition: border-color .3s, box-shadow .3s, transform .3s; }
