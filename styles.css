@@ -115,15 +115,25 @@ kbd, p code, summary code {
 /* ── Portada ───────────────────────────────────────────────────────────── */
 .hero { position: relative; width: min(var(--wrap), calc(100% - 40px)); margin: 0 auto; padding: 84px 0 40px; text-align: center; }
 .hero-copy { position: relative; z-index: 2; }
+/* Lema de la portada: banda sólida y clara sobre el fondo oscuro, para que sea lo primero que se lee. */
 .pill {
-  display: inline-flex; align-items: center; gap: 10px;
-  padding: 7px 16px 7px 12px; margin-bottom: 26px;
-  border: 1px solid rgba(94, 234, 212, .3); border-radius: 999px;
-  background: rgba(94, 234, 212, .08);
-  color: var(--teal); font-size: .9rem; font-weight: 600;
+  display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 18px;
+  padding: 7px 22px 7px 7px; margin-bottom: 28px;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #7ff5e1, #5ccbfb);
+  color: #04201f; font-size: 1rem; font-weight: 650;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .35) inset, 0 14px 40px -12px rgba(94, 234, 212, .75);
 }
-.pill-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 0 rgba(94, 234, 212, .7); animation: ping 2.4s ease-out infinite; }
-@keyframes ping { 70%, 100% { box-shadow: 0 0 0 10px rgba(94, 234, 212, 0); } }
+.pill strong {
+  padding: 8px 18px; border-radius: 999px;
+  background: #04201f; color: #7ff5e1;
+  font-size: 1.02rem; font-weight: 700; letter-spacing: .01em; text-transform: uppercase;
+}
+.pill span { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.pill span::before {
+  content: ''; width: 17px; height: 17px; flex: none; border-radius: 50%;
+  background: #04201f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4.500 8.200 2.300 2.300 4.700-4.700' fill='none' stroke='%237ff5e1' stroke-width='1.900' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain;
+}
 .hero h1 { font-size: clamp(2.5rem, 6.4vw, 5rem); font-weight: 700; letter-spacing: -.032em; line-height: 1.03; }
 .lead { max-width: 720px; margin: 26px auto 0; color: var(--muted); font-size: clamp(1.05rem, 1.6vw, 1.24rem); text-wrap: pretty; }
 .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 36px; }
@@ -398,6 +408,10 @@ kbd, p code, summary code {
   /* En el móvil la captura entera no se lee: se enseña ampliada la parte de la conversación. */
   .shot img { height: 400px; object-fit: cover; object-position: 80% 0; }
   .modal { padding: 28px 20px 20px; }
+}
+@media (max-width: 560px) {
+  .pill { padding: 7px 14px 12px; border-radius: 24px; font-size: .94rem; }
+  .pill strong { width: 100%; text-align: center; }
 }
 @media (max-width: 420px) {
   .nav-actions .btn-ghost { display: none; }
