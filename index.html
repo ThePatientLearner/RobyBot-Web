@@ -67,6 +67,38 @@
   <main id="contenido">
     <!-- ── Portada ─────────────────────────────────────────────────────── -->
     <section class="hero" id="inicio">
+      <!-- Roby en primer plano; detrás, tareas que se van completando y conversaciones. Todo decorativo. -->
+      <div class="hero-scene reveal" aria-hidden="true">
+        <div class="scene-col scene-tasks">
+          <div class="task t1"><i class="task-ring"></i><span class="task-body"><b>Resumen del correo</b><span class="task-bar"><i></i></span></span></div>
+          <div class="task t2"><i class="task-ring"></i><span class="task-body"><b>Revisar facturas</b><span class="task-bar"><i></i></span></span></div>
+          <div class="task t3"><i class="task-ring"></i><span class="task-body"><b>Copia de seguridad</b><span class="task-bar"><i></i></span></span></div>
+        </div>
+        <div class="hero-roby">
+          <svg class="roby" viewBox="0 0 120 120">
+            <g class="roby-float">
+              <ellipse class="roby-shadow" cx="60" cy="112" rx="26" ry="4"/>
+              <path class="roby-antenna" d="M60 14v15" stroke="#5eead4" stroke-width="3.400" fill="none"/>
+              <circle class="roby-bulb" cx="60" cy="11" r="4.600" fill="url(#roby-g)"/>
+              <rect x="22" y="26" width="76" height="68" rx="30" fill="#0a1a2c" stroke="url(#roby-g)" stroke-width="4.600"/>
+              <g class="roby-eyes" fill="url(#roby-g)">
+                <ellipse cx="46.500" cy="55" rx="6" ry="8.800"/>
+                <ellipse cx="73.500" cy="55" rx="6" ry="8.800"/>
+              </g>
+              <path d="M52.500 69q7.500 8 15 0" fill="none" stroke="url(#roby-g)" stroke-width="3.600" stroke-linecap="round"/>
+              <g class="roby-hand-l"><circle cx="30" cy="94" r="9" fill="url(#roby-g)" stroke="#071120" stroke-width="2.600"/><circle cx="27.500" cy="91" r="2.300" fill="#fff" fill-opacity=".6"/></g>
+              <g class="roby-hand-r"><circle cx="90" cy="94" r="9" fill="url(#roby-g)" stroke="#071120" stroke-width="2.600"/><circle cx="87.500" cy="91" r="2.300" fill="#fff" fill-opacity=".6"/></g>
+            </g>
+          </svg>
+        </div>
+        <div class="scene-col scene-chats">
+          <div class="bubble me b1">Organiza mi semana</div>
+          <div class="bubble bot b2"><span class="typing"><i></i><i></i><i></i></span><span class="said">Hecho: plan por días</span></div>
+          <div class="bubble me b3">@Contable, ¿cuadra noviembre?</div>
+          <div class="bubble bot b4"><span class="typing"><i></i><i></i><i></i></span><span class="said">Sí, todo cuadra</span></div>
+        </div>
+      </div>
+
       <div class="hero-copy">
         <p class="pill reveal">
           <strong>Totalmente gratis</strong>
@@ -91,24 +123,6 @@
           <span data-version-line>Última versión</span>
           <span class="sep">·</span> Mac (Apple Silicon) y Windows
         </p>
-      </div>
-
-      <div class="hero-roby reveal" aria-hidden="true">
-        <svg class="roby" viewBox="0 0 120 120">
-          <g class="roby-float">
-            <ellipse class="roby-shadow" cx="60" cy="112" rx="26" ry="4"/>
-            <path class="roby-antenna" d="M60 14v15" stroke="#5eead4" stroke-width="3.400" fill="none"/>
-            <circle class="roby-bulb" cx="60" cy="11" r="4.600" fill="url(#roby-g)"/>
-            <rect x="22" y="26" width="76" height="68" rx="30" fill="#0a1a2c" stroke="url(#roby-g)" stroke-width="4.600"/>
-            <g class="roby-eyes" fill="url(#roby-g)">
-              <ellipse cx="46.500" cy="55" rx="6" ry="8.800"/>
-              <ellipse cx="73.500" cy="55" rx="6" ry="8.800"/>
-            </g>
-            <path d="M52.500 69q7.500 8 15 0" fill="none" stroke="url(#roby-g)" stroke-width="3.600" stroke-linecap="round"/>
-            <g class="roby-hand-l"><circle cx="30" cy="94" r="9" fill="url(#roby-g)" stroke="#071120" stroke-width="2.600"/><circle cx="27.500" cy="91" r="2.300" fill="#fff" fill-opacity=".6"/></g>
-            <g class="roby-hand-r"><circle cx="90" cy="94" r="9" fill="url(#roby-g)" stroke="#071120" stroke-width="2.600"/><circle cx="87.500" cy="91" r="2.300" fill="#fff" fill-opacity=".6"/></g>
-          </g>
-        </svg>
       </div>
 
       <figure class="shot reveal" id="shot">
