@@ -115,10 +115,27 @@ kbd, p code, summary code {
 /* ── Portada ───────────────────────────────────────────────────────────── */
 .hero { position: relative; width: min(var(--wrap), calc(100% - 40px)); margin: 0 auto; padding: 84px 0 40px; text-align: center; }
 .hero-copy { position: relative; z-index: 2; }
+/* Cabecera de la portada: el lema arriba y, en una fila, el cambio de IA, «gratis» y el modo Eco. */
+.hero-tag { margin-bottom: 16px; color: var(--text); font-size: clamp(1.05rem, 1.9vw, 1.4rem); font-weight: 650; letter-spacing: -.015em; text-wrap: balance; }
+.hero-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 14px; margin-bottom: 30px; }
+.swap, .eco { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 18px 0 15px; border: 1px solid var(--line-2); border-radius: 999px; background: rgba(12, 28, 46, .86); color: var(--text); font-size: 1rem; font-weight: 650; box-shadow: var(--shine), 0 14px 34px -18px #000; }
+.swap svg, .eco svg { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--teal); stroke-width: 1.800; stroke-linecap: round; stroke-linejoin: round; }
+.swap svg { animation: swap-turn 10s cubic-bezier(.5, 0, .2, 1) infinite; }
+.swap-roll { display: block; height: 26px; overflow: hidden; text-align: left; }
+.swap-track { display: block; animation: swap-roll 10s cubic-bezier(.6, 0, .2, 1) infinite; }
+.swap-track > span { display: flex; align-items: center; gap: 9px; height: 26px; min-width: 96px; color: var(--pc); white-space: nowrap; }
+@keyframes swap-roll { 0%, 20% { transform: translateY(0); } 25%, 45% { transform: translateY(-26px); } 50%, 70% { transform: translateY(-52px); } 75%, 95% { transform: translateY(-78px); } 100% { transform: translateY(-104px); } }
+@keyframes swap-turn { 0%, 20% { rotate: 0deg; } 25%, 45% { rotate: 180deg; } 50%, 70% { rotate: 360deg; } 75%, 95% { rotate: 540deg; } 100% { rotate: 720deg; } }
+.eco { border-color: rgba(111, 224, 166, .45); background: linear-gradient(120deg, rgba(111, 224, 166, .16), rgba(94, 234, 212, .08)), rgba(12, 28, 46, .86); text-decoration: none; transition: transform .18s, border-color .2s, box-shadow .25s; }
+.eco svg { stroke: #6fe0a6; }
+.eco b { color: #6fe0a6; font-weight: 700; }
+.eco i { font-style: normal; color: #6fe0a6; transition: transform .2s; }
+.eco:hover { transform: translateY(-2px); border-color: #6fe0a6; box-shadow: var(--shine), 0 16px 38px -14px rgba(111, 224, 166, .6); }
+.eco:hover i { transform: translateX(4px); }
 /* Lema de la portada: banda sólida y clara sobre el fondo oscuro, para que sea lo primero que se lee. */
 .pill {
   display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 18px;
-  padding: 7px 22px 7px 7px; margin-bottom: 28px;
+  padding: 7px 22px 7px 7px; margin: 0;
   border-radius: 999px;
   background: linear-gradient(120deg, #7ff5e1, #5ccbfb);
   color: #04201f; font-size: 1rem; font-weight: 650;
@@ -333,6 +350,14 @@ kbd, p code, summary code {
 .art-voice i:nth-child(2) { animation-delay: .1s; } .art-voice i:nth-child(3) { animation-delay: .2s; } .art-voice i:nth-child(4) { animation-delay: .3s; } .art-voice i:nth-child(5) { animation-delay: .4s; } .art-voice i:nth-child(6) { animation-delay: .5s; } .art-voice i:nth-child(7) { animation-delay: .6s; }
 @keyframes wave { 50% { height: 74px; } }
 
+.art-eco { gap: 10px; }
+.eco-step { display: grid; gap: 5px; padding: 10px 13px; border: 1px solid color-mix(in srgb, var(--pc) 45%, transparent); border-radius: 13px; background: color-mix(in srgb, var(--pc) 10%, transparent); }
+.eco-step small { color: var(--faint); font: 500 .68rem var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.eco-step b { display: flex; align-items: center; gap: 7px; font-size: .9rem; font-weight: 650; }
+.eco-arrow { display: flex; gap: 4px; }
+.eco-arrow i { width: 6px; height: 6px; border-radius: 50%; background: #6fe0a6; animation: dot 1.2s ease-in-out infinite; }
+.eco-arrow i:nth-child(2) { animation-delay: .18s; } .eco-arrow i:nth-child(3) { animation-delay: .36s; }
+
 /* ── Permisos ──────────────────────────────────────────────────────────── */
 .levels { border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(160deg, var(--glass-2), var(--glass)); box-shadow: var(--shine); overflow: hidden; }
 .level-tabs { display: flex; gap: 6px; padding: 10px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
@@ -488,7 +513,13 @@ kbd, p code, summary code {
   .shot img { height: 400px; object-fit: cover; object-position: 80% 0; }
   .modal { padding: 28px 20px 20px; }
 }
+@media (max-width: 1130px) {
+  /* Sin sitio para los tres en fila: el cambio de IA y Eco arriba, «gratis» debajo. */
+  .hero-top { display: grid; grid-template-columns: auto auto; }
+  .hero-top .pill { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
+}
 @media (max-width: 560px) {
+  .swap, .eco { height: 46px; padding: 0 13px 0 12px; font-size: .9rem; gap: 8px; } .swap-track > span { min-width: 84px; } .hero-top { gap: 10px; }
   .pill { padding: 7px 14px 12px; border-radius: 24px; font-size: .94rem; }
   .pill strong { width: 100%; text-align: center; }
 }
