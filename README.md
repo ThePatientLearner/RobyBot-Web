@@ -5,8 +5,8 @@ Página de presentación y descarga de RobyBot. Es estática: HTML, CSS y JavaSc
 ## Cómo funciona
 
 - **Última versión.** `main.js` pregunta a la API pública de GitHub por la última versión de `ThePatientLearner/Robby-descargas` (el mismo repositorio que usa el actualizador de la app) y rellena el número, la fecha, el tamaño y los enlaces. Publicar una versión nueva de la app actualiza la web sola; no hay que tocar nada aquí. Si GitHub no responde, los botones llevan a la página de versiones.
-- **Aviso al descargar.** Al pulsar una descarga se abre un aviso con los pasos de instalación y el botón de donativo.
-- **Donativos.** La dirección se pone en `config.js` (`donateUrl`). Mientras esté vacía, el botón avisa de que aún no está disponible.
+- **Aviso al descargar.** Al pulsar una descarga se abre un aviso con los pasos de instalación y el botón de apoyo.
+- **Aportaciones.** El selector abre PayPal para una aportación puntual en euros. `config.js` contiene solo el identificador público del comercio (`paypalMerchant`).
 
 ## Verla en local
 

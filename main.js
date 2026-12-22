@@ -1,5 +1,5 @@
 // Web de RobyBot: busca la última versión publicada, prepara las descargas y, al descargar,
-// da las gracias con los pasos de instalación y el botón de donativo.
+// da las gracias con los pasos de instalación y el botón de apoyo.
 (() => {
   const cfg = window.ROBYBOT || {}
   const repo = cfg.repo || 'ThePatientLearner/Robby-descargas'
@@ -140,28 +140,59 @@
     if (STEPS[preview]) openThanks(preview, downloads[preview]?.url || releasesPage)
   })
 
-  // ── Donativos ────────────────────────────────────────────────────────────
-  const donateUrl = /^https:\/\//.test(cfg.donateUrl || '') ? cfg.donateUrl : ''
-  let toastTimer
-  function toast(text) {
-    let el = $('.toast')
-    if (!el) {
-      el = Object.assign(document.createElement('div'), { className: 'toast' })
-      el.setAttribute('role', 'status')
-      document.body.append(el)
-    }
-    el.textContent = text
-    // Dentro del aviso abierto para que no quede tapado por él.
-    ;(thanks.open ? thanks : document.body).append(el)
-    requestAnimationFrame(() => el.classList.add('show'))
-    clearTimeout(toastTimer)
-    toastTimer = setTimeout(() => el.classList.remove('show'), 3600)
+  // ── Aportaciones ────────────────────────────────────────────────────────────
+  const support = $('#support')
+  const other = $('.support-other')
+  const form = $('#support-form')
+  const amount = $('#support-amount')
+
+  function paypalLink(value) {
+    const url = new URL('https://www.paypal.com/cgi-bin/webscr')
+    url.search = new URLSearchParams({
+      cmd: '_xclick', business: cfg.paypalMerchant, currency_code: 'EUR', amount: value,
+      item_name: 'Apoyo voluntario al desarrollo de RobyBot', no_shipping: '1', lc: 'ES'
+    })
+    return url.href
   }
-  $$('[data-donate]').forEach(link => {
-    if (donateUrl) Object.assign(link, { href: donateUrl, target: '_blank', rel: 'noopener' })
-    else if (link.closest('.nav, .footer, .free-thanks')) link.addEventListener('click', () => { const faq = $('#donar'); if (faq) faq.open = true })
-    else link.addEventListener('click', event => { event.preventDefault(); toast('Los donativos estarán disponibles muy pronto. ¡Gracias por querer ayudar!') })
-  })
+
+  function showOther(show) {
+    form.hidden = !show
+    other.setAttribute('aria-expanded', String(show))
+    if (show) amount.focus()
+  }
+
+  if (/^[2-9A-HJ-NP-Z]{13}$/.test(cfg.paypalMerchant)) {
+    $$('[data-amount]', support).forEach(link => {
+      link.href = paypalLink(link.dataset.amount)
+    })
+    $$('[data-donate]').forEach(link => {
+      link.setAttribute('aria-haspopup', 'dialog')
+      link.addEventListener('click', event => {
+        event.preventDefault()
+        form.reset()
+        amount.setCustomValidity('')
+        showOther(false)
+        support.showModal()
+        support.scrollTop = 0
+      })
+    })
+    other.addEventListener('click', () => showOther(form.hidden))
+    amount.addEventListener('input', () => amount.setCustomValidity(''))
+    form.addEventListener('submit', event => {
+      event.preventDefault()
+      const value = amount.value.trim().replace(',', '.')
+      if (!/^(?:\d+|\d*\.\d{1,2})$/.test(value) || !/[1-9]/.test(value)) {
+        amount.setCustomValidity('Escribe un importe positivo con un máximo de dos decimales.')
+        amount.reportValidity()
+        return
+      }
+      const [euros, cents = ''] = value.split('.')
+      const normalized = (euros.replace(/^0+/, '') || '0') + '.' + cents.padEnd(2, '0')
+      window.open(paypalLink(normalized), '_blank', 'noopener,noreferrer')
+    })
+  } else {
+    $$('[data-donate]').forEach(link => { link.hidden = true })
+  }
 
   // ── Niveles de permiso ───────────────────────────────────────────────────
   const LEVELS = [

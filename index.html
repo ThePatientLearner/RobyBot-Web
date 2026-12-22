@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/icon-180.png">
   <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=apoyo1">
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -56,9 +56,9 @@
       <a href="#preguntas">Preguntas</a>
     </nav>
     <div class="nav-actions">
-      <a class="btn btn-ghost btn-sm" href="#donar" data-donate>
+      <a class="btn btn-ghost btn-sm" href="#donar" data-donate aria-label="Apoyar a RobyBot">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.600-7.500 10.200-7.500 10.200Z"/></svg>
-        Donar
+        <span>Apoyar</span>
       </a>
       <a class="btn btn-primary btn-sm" href="#descargar">Descargar</a>
     </div>
@@ -355,8 +355,8 @@
         </aside>
         <p class="free-thanks">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7.600a4.300 4.300 0 0 1 7.500 2.700c0 5.600-7.500 10.200-7.500 10.200Z"/></svg>
-          <span>Si te gusta, agradecemos una pequeña donación al desarrollador para seguir mejorándola y manteniéndola. Es voluntaria.</span>
-          <a href="#donar" data-donate>Hacer un donativo</a>
+          <span>Si te gusta RobyBot, puedes apoyar al desarrollador con una pequeña aportación voluntaria.</span>
+          <a href="#donar" data-donate>Hacer una aportación</a>
         </p>
       </div>
     </section>
@@ -430,11 +430,11 @@
           <p>Sí. RobyBot comprueba si hay una versión nueva al arrancar y cada pocas horas, y la instala al reiniciar. Solo acepta versiones con firma válida; tus datos no se tocan.</p>
         </details>
         <details class="reveal" id="donar">
-          <summary>¿Para qué sirven los donativos?</summary>
-          <p>RobyBot es gratis y lo va a seguir siendo. Si te ahorra tiempo, agradecemos una pequeña donación al desarrollador para seguir mejorándola y manteniéndola. Es voluntaria, y la app funciona igual la hagas o no.</p>
+          <summary>¿Cómo puedo apoyar a RobyBot?</summary>
+          <p>RobyBot es gratis y lo va a seguir siendo. Puedes hacer una aportación voluntaria al desarrollador mediante un pago único en PayPal. Ayuda a mantener y mejorar la app. Todas las funciones están disponibles aunque no aportes nada.</p>
           <p><a class="btn btn-amber" href="#donar" data-donate>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7.600a4.300 4.300 0 0 1 7.500 2.700c0 5.600-7.500 10.200-7.500 10.200Z"/></svg>
-            Hacer un donativo</a></p>
+            Hacer una aportación</a></p>
         </details>
       </div>
     </section>
@@ -460,12 +460,12 @@
       <a href="#funciones">Funciones</a>
       <a href="#descargar">Descargar</a>
       <a href="#preguntas">Preguntas</a>
-      <a href="#donar" data-donate>Donar</a>
+      <a href="#donar" data-donate>Apoyar a RobyBot</a>
     </nav>
     <p>Claude, ChatGPT, Gemini y el resto de nombres son marcas de sus propietarios. RobyBot es una app independiente.</p>
   </footer>
 
-  <!-- ── Aviso al descargar: gracias + donativo ────────────────────────── -->
+  <!-- ── Aviso al descargar: gracias + aportación ────────────────────────── -->
   <dialog class="modal" id="thanks" aria-labelledby="thanks-title">
     <form method="dialog"><button class="modal-x" aria-label="Cerrar">×</button></form>
     <div class="modal-roby" aria-hidden="true">
@@ -484,17 +484,62 @@
     <p class="modal-file" id="thanks-file"></p>
     <ol class="modal-steps" id="thanks-steps"></ol>
     <div class="modal-donate">
-      <p><b>RobyBot es gratis y lo seguirá siendo.</b> Si te resulta útil, agradecemos una pequeña donación al desarrollador para seguir mejorándola y manteniéndola. Es totalmente voluntaria.</p>
+      <p><b>RobyBot es gratis y lo seguirá siendo.</b> Si te resulta útil, agradecemos una pequeña aportación voluntaria al desarrollador para seguir mejorándola y manteniéndola.</p>
       <a class="btn btn-amber btn-lg" href="#donar" data-donate>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7.600a4.300 4.300 0 0 1 7.500 2.700c0 5.600-7.500 10.200-7.500 10.200Z"/></svg>
-        Hacer un donativo
+        Hacer una aportación
       </a>
       <form method="dialog"><button class="btn btn-ghost">Ahora no, gracias</button></form>
     </div>
     <p class="modal-retry">¿No ha empezado? <a id="thanks-retry" href="#">Descárgalo desde aquí</a>.</p>
   </dialog>
 
-  <script src="config.js"></script>
-  <script src="main.js"></script>
+  <dialog class="modal support" id="support" aria-labelledby="support-title" aria-describedby="support-description">
+    <form method="dialog"><button class="modal-x" aria-label="Cerrar">×</button></form>
+    <svg class="support-bot" viewBox="0 0 48 40" aria-hidden="true"><use href="#roby-mark" width="48" height="48"/></svg>
+    <h2 id="support-title">¿Me invitas a un café?</h2>
+    <p id="support-description">Tu aportación me ayuda a seguir mejorando y manteniendo RobyBot.</p>
+    <div class="support-options">
+      <a data-amount="1.90" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 56 52" aria-hidden="true">
+          <path d="M37 20h6a7 7 0 0 1 0 14h-6M6 45h43M18 12c-6-5 5-6 0-10m9 10c-6-5 5-6 0-10m9 10c-6-5 5-6 0-10"/>
+          <path class="support-tint" d="M10 18h30v10c0 9-6 14-15 14s-15-5-15-14Z"/>
+          <path class="support-heart" d="M25 35s-7-4-7-8a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 4-7 8-7 8Z"/>
+        </svg>
+        <span>Un café</span><strong>1,90 €</strong>
+      </a>
+      <a data-amount="3.70" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 56 52" aria-hidden="true">
+          <path d="M27 10h19l-2 20M36 17l5-13 8-2"/>
+          <path class="support-tint" d="M28 17h17l-1 13H29Z"/>
+          <path class="support-tint" d="M4 40Q7 19 25 24q16-7 24 16c1 6-2 7-6 4l-10-5q-7 5-14 0L9 44q-6 4-5-4Z"/>
+          <path d="M15 25q0 11 5 15m17-15q0 11-5 15M9 31l4 10m30-10-4 10M24 24l2 8"/>
+        </svg>
+        <span>Un desayuno</span><strong>3,70 €</strong>
+      </a>
+      <a data-amount="11.00" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 56 52" aria-hidden="true">
+          <circle class="support-tint" cx="28" cy="26" r="15"/><circle cx="28" cy="26" r="10"/>
+          <path d="M3 9v10a3.5 3.5 0 0 0 7 0V9M6.5 9v34M52 43V9q-6 4-5 19h5"/>
+        </svg>
+        <span>Un menú</span><strong>11 €</strong>
+      </a>
+    </div>
+    <button class="btn btn-ghost support-other" type="button" aria-controls="support-form" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 14 11-11 5 5-11 11-7 2zM13 6l5 5"/></svg>
+      Otro importe
+    </button>
+    <form id="support-form" hidden>
+      <label for="support-amount">Importe en euros</label>
+      <div class="support-row">
+        <input id="support-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="5,00" required>
+        <button class="btn btn-amber" type="submit">Ir a PayPal ↗</button>
+      </div>
+    </form>
+    <p class="support-note">Pago único y voluntario. Confirmarás el importe en <b>PayPal</b>.</p>
+  </dialog>
+
+  <script src="config.js?v=apoyo1"></script>
+  <script src="main.js?v=apoyo1"></script>
 </body>
 </html>
