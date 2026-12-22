@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/icon-180.png">
   <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=apoyo1">
+  <link rel="stylesheet" href="styles.css?v=version1">
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -49,6 +49,7 @@
       <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#roby-mark"/></svg>
       <span>RobyBot</span>
     </a>
+    <a class="brand-version" href="#descargar"><span class="sr-only">Descargas de RobyBot </span><span data-version>v0.21.6</span></a>
     <nav class="nav-links" aria-label="Secciones">
       <a href="#funciones">Funciones</a>
       <a href="#control">Tú mandas</a>
@@ -139,7 +140,7 @@
         </div>
         <p class="hero-meta reveal">
           <span data-version-line>Última versión</span>
-          <span class="sep">·</span> Mac (Apple Silicon) y Windows
+          <span class="sep">·</span> Mac (Apple Silicon) y <span class="win-status">Windows (beta)</span>
         </p>
       </div>
 
@@ -386,7 +387,7 @@
           <span class="dl-tag" hidden>Tu equipo</span>
           <svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 6.200 10.500 5v6.500h-7V6.200Zm8.500-1.400L20.500 3.500v8H12V4.800ZM3.500 12.500h7V19l-7-1.200v-5.300Zm8.500 0h8.500v8L12 19.200v-6.700Z"/></svg>
           <h3>Windows <small>beta</small></h3>
-          <p class="dl-req">Windows 10 u 11, 64 bits</p>
+          <p class="dl-req">Windows 10 u 11, x64</p>
           <a class="btn btn-primary btn-lg" href="https://github.com/ThePatientLearner/Robby-descargas/releases/latest" data-download="win">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.500-4.500M12 15l4.500-4.500M5 19.500h14"/></svg>
             Descargar para Windows
@@ -414,12 +415,12 @@
         </details>
         <details class="reveal">
           <summary>¿Qué necesito para usarla?</summary>
-          <p>Un Mac con Apple Silicon (M1 o posterior) o un PC con Windows 10 u 11 de 64 bits. Para los bots con suscripción hace falta tener instalado y con la sesión iniciada Claude Code (<code>claude</code>) o Codex (<code>codex</code>); los bots por API solo necesitan la clave.</p>
+          <p>Un Mac con Apple Silicon (M1 o posterior) o un PC con Windows 10 u 11 de 64 bits (x64). La versión para Windows está en beta. Para los bots con suscripción hace falta tener instalado y con la sesión iniciada Claude Code (<code>claude</code>) o Codex (<code>codex</code>); los bots por API solo necesitan la clave.</p>
         </details>
         <details class="reveal">
           <summary>Mi sistema avisa al abrirla. ¿Es normal?</summary>
           <p>Sí. RobyBot todavía no lleva la firma de pago de Apple ni de Microsoft, así que el sistema avisa la primera vez.</p>
-          <p><b>En Mac:</b> ábrela, ve a Ajustes del Sistema → Privacidad y seguridad, baja hasta el aviso de RobyBot y pulsa «Abrir igualmente».<br><b>En Windows:</b> en «Windows protegió su PC», pulsa «Más información» → «Ejecutar de todas formas».</p>
+          <p><b>En Mac:</b> ábrela, ve a Ajustes del Sistema → Privacidad y seguridad, baja hasta el aviso de RobyBot y pulsa «Abrir igualmente».<br><b>En Windows:</b> descomprime el ZIP completo y abre <code>Robby.exe</code>. Si aparece una alerta, comprueba el origen de la descarga antes de continuar.</p>
         </details>
         <details class="reveal">
           <summary>¿Dónde se guardan mis conversaciones?</summary>
@@ -540,6 +541,6 @@
   </dialog>
 
   <script src="config.js?v=apoyo1"></script>
-  <script src="main.js?v=apoyo1"></script>
+  <script src="main.js?v=version1"></script>
 </body>
 </html>

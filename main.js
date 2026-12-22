@@ -75,7 +75,8 @@
 
   // ── Botones de descarga ──────────────────────────────────────────────────
   if (os) {
-    $$('[data-download-label]').forEach(el => (el.textContent = `Descargar gratis para ${OS_NAME[os]}`))
+    const label = os === 'win' ? 'Descargar para Windows (beta)' : 'Descargar gratis para Mac'
+    $$('[data-download-label]').forEach(el => (el.textContent = label))
     const mine = $(`.dl[data-os="${os}"]`)
     if (mine) {
       mine.classList.add('mine')
@@ -91,7 +92,7 @@
     ],
     win: [
       'Descomprime el .zip entero en una carpeta.',
-      'Abre RobyBot.exe. Si sale «Windows protegió su PC», pulsa «Más información» → «Ejecutar de todas formas».',
+      'Abre Robby.exe desde la carpeta que acabas de extraer.',
       'Conecta tu IA en Ajustes → Proveedores y crea tu primer bot.'
     ]
   }
@@ -135,7 +136,9 @@
   // Vista previa del aviso sin descargar nada: añade ?aviso=mac o ?aviso=win a la dirección.
   const preview = new URLSearchParams(location.search).get('aviso')
   latestRelease().then(showRelease).catch(() => {
-    $$('[data-version-line]').forEach(el => (el.textContent = 'Siempre la última versión'))
+    const known = $('.brand-version [data-version]').textContent
+    $$('[data-version-line]').forEach(el => (el.textContent = `Última versión comprobada: ${known}`))
+    $('[data-release-notes]').textContent = 'Consulta en GitHub si hay una versión más reciente.'
   }).finally(() => {
     if (STEPS[preview]) openThanks(preview, downloads[preview]?.url || releasesPage)
   })
