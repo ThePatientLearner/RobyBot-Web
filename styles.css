@@ -117,11 +117,27 @@ kbd, p code, summary code {
 .nav-links a:hover { color: var(--text); background: var(--glass-2); }
 .nav-actions { display: flex; gap: 8px; }
 .nav-actions .btn-ghost svg { fill: var(--amber); stroke: none; }
-/* Botón para volver a FinanFocus, con su logo. */
-.btn-finanfocus { gap: 8px; padding-left: 9px; }
-.btn-finanfocus img { width: 22px; height: 22px; border-radius: 6px; flex: none; }
+/* Enlace para volver a FinanFocus, junto a la marca: separador fino, logo y nombre. */
 .brand-mark { flex: none; }
-@media (max-width: 720px) { .btn-finanfocus { padding-inline: 9px; } .btn-finanfocus span { display: none; } }
+.ff-link {
+  position: relative; display: inline-flex; align-items: center; gap: 8px; flex: none;
+  margin-left: -8px; padding: 5px 12px 5px 6px;
+  border: 1px solid transparent; border-radius: 999px;
+  color: var(--muted); font-size: .9rem; font-weight: 600; letter-spacing: -.01em; text-decoration: none;
+  transition: color .2s, background .2s, border-color .2s, box-shadow .2s;
+}
+.ff-link::before {
+  content: ""; position: absolute; left: -9px; top: 50%; width: 1px; height: 22px; transform: translateY(-50%);
+  background: linear-gradient(transparent, var(--line-2), transparent);
+}
+.ff-link img { width: 24px; height: 24px; border-radius: 7px; flex: none; box-shadow: 0 0 0 1px rgba(0, 212, 255, .25); transition: box-shadow .2s, transform .2s; }
+.ff-link:hover, .ff-link:focus-visible {
+  color: var(--text); background: rgba(0, 255, 159, .07); border-color: rgba(0, 255, 159, .28);
+  box-shadow: 0 0 22px -8px rgba(0, 255, 159, .6);
+}
+.ff-link:hover img { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(0, 255, 159, .55), 0 0 14px -2px rgba(0, 255, 159, .5); }
+@media (max-width: 720px) { .ff-link { padding-right: 6px; } .ff-link span { display: none; } }
+@media (max-width: 530px) { .ff-link { grid-area: 1 / 2 / 3 / 3; justify-self: start; align-self: center; margin-left: 10px; } }
 
 /* ── Portada ───────────────────────────────────────────────────────────── */
 .hero { position: relative; width: min(var(--wrap), calc(100% - 40px)); margin: 0 auto; padding: 4px 0 40px; text-align: center; }
