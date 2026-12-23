@@ -6,13 +6,15 @@ RobyBot Freeware License 1.0
 Al instalar o usar RobyBot aceptas esta licencia. Si no estás de acuerdo, no lo uses.
 
 2. Qué puedes hacer
-Instalar y usar RobyBot gratis, en todos los equipos que quieras, para uso personal o profesional, también dentro de una empresa. Lo que crees con RobyBot no pasa a ser del titular. Puedes compartir el enlace a la página oficial.
+Instalar y usar RobyBot gratis, en todos los equipos que quieras, para uso personal o profesional, también en una empresa si es para su uso propio. Lo que crees con RobyBot no pasa a ser del titular. Puedes compartir el enlace a la página oficial.
 
 3. Qué no puedes hacer sin permiso escrito
-- Vender, alquilar o sublicenciar RobyBot, o cobrar por el acceso a él.
+- Vender, alquilar o sublicenciar RobyBot, cobrar por el acceso a él u ofrecerlo a terceros como producto o servicio.
 - Redistribuir los instaladores o publicarlos en otros sitios.
 - Modificarlo, crear versiones derivadas o descompilarlo, salvo en lo que la ley permita.
 - Quitar los avisos de autoría o usar su nombre y su logo como propios.
+
+Uso comercial: si quieres comercializar RobyBot, contacta con el titular. El permiso se concede en un contrato escrito, que prevalece sobre esta licencia en lo que acuerde.
 
 4. Titularidad
 Se te concede un permiso de uso, no la propiedad. Las aportaciones son voluntarias y no dan derechos adicionales.
@@ -38,4 +40,4 @@ Cada versión se rige por la licencia con la que se publicó.
 11. Ley aplicable
 Ley española, sin perjuicio de la protección que tengas como consumidor en tu país.
 
-Contacto: Telegram @FinanFocus (https://t.me/FinanFocus)
+Contacto: LinkedIn (https://www.linkedin.com/in/roberto-casab%C3%A1n-climent-3ab661b2) o Telegram @FinanFocus (https://t.me/FinanFocus)

@@ -443,6 +443,7 @@ kbd, p code, summary code {
 .legal-owner { margin: 12px 0 34px; color: var(--muted); }
 .legal h2 { margin: 28px 0 8px; font-size: 1.15rem; font-weight: 650; }
 .legal article p, .legal li { color: var(--muted); line-height: 1.65; }
+.legal .legal-commercial { margin-top: 12px; }
 .legal ul { margin: 0; padding-left: 22px; list-style: disc; }
 .legal a:not(.btn) { color: var(--teal); text-underline-offset: 3px; }
 .legal .legal-contact { margin-top: 34px; padding-top: 20px; border-top: 1px solid var(--line); }
