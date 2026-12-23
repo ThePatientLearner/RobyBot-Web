@@ -117,6 +117,11 @@ kbd, p code, summary code {
 .nav-links a:hover { color: var(--text); background: var(--glass-2); }
 .nav-actions { display: flex; gap: 8px; }
 .nav-actions .btn-ghost svg { fill: var(--amber); stroke: none; }
+/* Botón para volver a FinanFocus, con su logo. */
+.btn-finanfocus { gap: 8px; padding-left: 9px; }
+.btn-finanfocus img { width: 22px; height: 22px; border-radius: 6px; flex: none; }
+.brand-mark { flex: none; }
+@media (max-width: 720px) { .btn-finanfocus { padding-inline: 9px; } .btn-finanfocus span { display: none; } }
 
 /* ── Portada ───────────────────────────────────────────────────────────── */
 .hero { position: relative; width: min(var(--wrap), calc(100% - 40px)); margin: 0 auto; padding: 4px 0 40px; text-align: center; }
