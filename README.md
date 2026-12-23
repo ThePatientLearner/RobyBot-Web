@@ -18,6 +18,13 @@ y abrir <http://127.0.0.1:8765>. Para ver el aviso de descarga sin descargar nad
 
 ## Publicarla
 
+Está publicada en dos sitios, con el mismo contenido:
+
+- Firebase Hosting: <https://robybot.web.app> (sitio `robybot` del proyecto `net-worth-5f6fa`, aparte de finanfocus.com). Se sube con `firebase deploy --only hosting`.
+- GitHub Pages: <https://thepatientlearner.github.io/RobyBot-Web/>. Se publica sola al hacer push a `main`.
+
+### Otros alojamientos
+
 Vale cualquier alojamiento de archivos estáticos (GitHub Pages, Netlify, Cloudflare Pages…): se sube la carpeta tal cual.
 Al publicarla, cambia `og:image` en `index.html` por la dirección completa de `assets/app-1x.jpg`.
 
