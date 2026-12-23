@@ -336,3 +336,293 @@
     }
   }
 })()
+
+// Galaxia de Roby. Se prepara el polvo una vez y se proyecta el disco inclinado en cada fotograma.
+;(() => {
+  const canvas = document.querySelector('.galaxy')
+  const ctx = canvas?.getContext('2d')
+  if (!ctx) return
+  const scene = canvas.parentElement
+  const roby = scene.querySelector('.hero-roby')
+  const face = scene.querySelector('.roby-face')
+  const motion = matchMedia('(prefers-reduced-motion: reduce)')
+  const tau = 2 * Math.PI
+  const clamp = x => Math.max(0, Math.min(1, x))
+  const mix = (a, b, t) => a + (b - a) * t
+  let seed = 193
+  const random = () => (seed = seed * 16807 % 2147483647) / 2147483647
+  const spiral = r => 4.8 * Math.log(1 + r * 2.8) - 5.5
+
+  function nebula(size) {
+    const layer = document.createElement('canvas')
+    layer.width = layer.height = size
+    const c = layer.getContext('2d')
+    const pixels = c.createImageData(size, size)
+    const grid = Float32Array.from({ length: 65536 }, random)
+    function noise(x, y) {
+      const i = Math.floor(x), j = Math.floor(y)
+      const u = x - i, v = y - j
+      const k = (i + j * 256) & 65535
+      return mix(mix(grid[k], grid[(k + 1) & 65535], u),
+        mix(grid[(k + 256) & 65535], grid[(k + 257) & 65535], u), v)
+    }
+    for (let i = 0; i < size * size; i++) {
+      const x = 2 * (i % size) / size - 1
+      const y = 2 * Math.floor(i / size) / size - 1
+      const r = Math.sqrt(x*x + y*y)
+      if (r > 1) continue
+      const a = Math.atan2(y, x)
+      const dust = noise(x*8, y*8) * .46 + noise(x*24, y*24) * .28 +
+        noise(x*65, y*65) * .17 + noise(x*160, y*160) * .09
+      const phase = a - spiral(r) + (dust - .5) * 1.65
+      const arm = .5 + .5 * Math.cos(phase * 2)
+      const lane = .5 + .5 * Math.cos(phase * 6 + r*6)
+      const density = (.12 + arm**3 * .87 + lane**5 * .35) * (.04 + dust*dust*3.5)
+      const f = density * clamp(1.5 - r*1.39) * (.58 + .72 * random())
+      const blue = clamp(.4 + Math.sin(a + r*2.7) * .66 + (dust - .5))
+      const core = Math.exp(-r*r*14)
+      pixels.data[i*4] = f * (20 + 84*blue) + core*65
+      pixels.data[i*4+1] = f * (151 - 99*blue) + core*134
+      pixels.data[i*4+2] = f * (215 + 40*blue) + core*165
+      pixels.data[i*4+3] = 255 * clamp((1 - r) * 2.45)**2
+    }
+    c.putImageData(pixels, 0, 0)
+    return layer
+  }
+
+  // Destellos con núcleo blanco, halo y puntas de difracción.
+  function flare(color) {
+    const sprite = document.createElement('canvas')
+    sprite.width = sprite.height = 96
+    const c = sprite.getContext('2d')
+    const g = c.createRadialGradient(48, 48, 0, 48, 48, 48)
+    g.addColorStop(0, '#ffffff')
+    g.addColorStop(.045, '#ffffff')
+    g.addColorStop(.1, color + 'e0')
+    g.addColorStop(.24, color + '50')
+    g.addColorStop(1, color + '00')
+    c.fillStyle = g
+    c.fillRect(0, 0, 96, 96)
+    c.translate(48, 48)
+    c.fillStyle = '#d7fdffca'
+    for (let i = 0; i < 4; i++) {
+      c.beginPath()
+      c.moveTo(-2, 0)
+      c.lineTo(0, i % 2 ? 40 : 30)
+      c.lineTo(2, 0)
+      c.fill()
+      c.rotate(Math.PI / 2)
+    }
+    return sprite
+  }
+  const flares = ['#52fded', '#65adff', '#bd8afe', '#ffc489'].map(flare)
+  const stars = Array.from({ length: 2800 }, (_, i) => {
+    const r = .1 + random() * .85
+    const a = spiral(r) + (i % 2) * Math.PI + (random() + random() - 1) * 1.06
+    return {
+      r, a, far: i % 6 === 0, u: random() - .5, v: random() - .5,
+      z: random() - .5, size: .45 + random()**4 * 1.55,
+      flare: i % 67 === 0 ? flares[i % 4] : null
+    }
+  })
+  let w, h, radius, disk, frame, last, visible = false, t = 0
+  let touchUntil = 0, smileUntil = 0, near = false
+  const hand = scene.querySelector('.roby-hand-r')
+  let px = 0, py = 0, x = 0, y = 0, active = false, power = 0
+  const trail = [], waves = []
+  function light(sprite, x, y, size, alpha) {
+    ctx.globalAlpha = clamp(alpha)
+    ctx.drawImage(sprite, x - size/2, y - size/2, size, size)
+  }
+  function draw(now) {
+    frame = 0
+    const dt = last ? Math.min((now - last) / 1000, .05) : 0
+    last = now
+    t += dt
+    if (touchUntil && now > touchUntil) { active = false; touchUntil = 0 }
+    if (smileUntil && now > smileUntil) {
+      roby.classList.remove('happy')
+      smileUntil = 0
+    }
+    const ease = 1 - Math.exp(-dt * 10)
+    power = mix(power, active ? 1 : 0, ease)
+    x = mix(x, px, ease)
+    y = mix(y, py, ease)
+    const aimX = Math.tanh(x / (w * .18)) * power
+    const aimY = Math.tanh(y / (h * .29)) * power
+    face.setAttribute('transform', 'translate(' + 6*aimX + ' ' + 5*aimY + ')')
+    roby.style.transform = 'translate(' + aimX*14 + 'px,' + aimY*8 + 'px) rotate(' + aimX*7 + 'deg)'
+    const spin = t*.068 + aimX*.29
+    const tilt = -.108 + aimX*.054
+    const depth = h * (.46 + .08*aimY) / radius
+    const co = Math.cos(tilt), si = Math.sin(tilt)
+    ctx.clearRect(-w/2, -h/2, w, h)
+    ctx.globalCompositeOperation = 'lighter'
+    ctx.save()
+    ctx.rotate(tilt)
+    ctx.scale(1, depth)
+    ctx.rotate(spin)
+    ctx.globalAlpha = .84
+    ctx.drawImage(disk, -radius, -radius, radius*2, radius*2)
+    ctx.restore()
+
+    // Satélites con órbitas de distinta inclinación.
+    for (let i = 0; i < 3; i++) {
+      const rx = radius * [.49,.73,.86][i], ry = h * [.2,.28,.31][i]
+      const angle = tilt + [.12,-.05,.17][i]
+      const a = t * (.37 - i*.07) + i*2.42 + .48 + aimX*.48
+      ctx.save()
+      ctx.rotate(angle)
+      ctx.globalAlpha = .24
+      ctx.lineWidth = .8
+      ctx.strokeStyle = ['#58f5ff','#7ba8ff','#b599ff'][i]
+      ctx.beginPath()
+      ctx.ellipse(0, 0, rx, ry, 0, 0, tau)
+      ctx.stroke()
+      for (let j = 1; j <= 12; j++) {
+        ctx.globalAlpha = (13-j) * .06
+        ctx.lineWidth = 2 - j*.11
+        ctx.beginPath()
+        ctx.ellipse(0, 0, rx, ry, 0, a - j*.037, a - (j-1)*.037)
+        ctx.stroke()
+      }
+      light(flares[i], rx*Math.cos(a), ry*Math.sin(a), 51 + 14*Math.sin(a), 1)
+      ctx.restore()
+    }
+
+    const reach = Math.min(125, w*.2)
+    ctx.fillStyle = '#b6eaff'
+    const count = Math.min(stars.length, Math.round(w * 3.2))
+    for (let i = 0; i < count; i++) {
+      const s = stars[i]
+      const a = s.a + spin + t * .045 * (1-s.r)
+      const u = radius*s.r*Math.cos(a), v = radius*s.r*Math.sin(a)*depth
+      let sx = s.far ? s.u*w - aimX*27*s.z : u*co - v*si
+      let sy = s.far ? s.v*h - aimY*19*s.z : u*si + v*co + s.z*h*.11
+      let brightness = (.54 + .32*Math.sin(i + t*(1+s.r))) * (s.far ? .75 : clamp((1-s.r)*2.8))
+      if (power > .01) {
+        const dx = sx - x, dy = sy - y
+        const d = Math.sqrt(dx*dx + dy*dy)
+        if (d < reach) {
+          const push = (1 - d/reach)**2 * power
+          sx += (dx - dy*.72) * push * 2.5
+          sy += (dy + dx*.72) * push * 2.5
+          brightness += push * 1.6
+        }
+      }
+      for (const wave of waves) {
+        const dx = sx - wave.x, dy = sy - wave.y
+        const d = Math.sqrt(dx*dx + dy*dy) || 1
+        const f = clamp(1 - Math.abs(d - wave.r)/52) * wave.alpha
+        sx += dx/d*f*24
+        sy += dy/d*f*24
+        brightness += f
+      }
+      if (s.flare) light(s.flare, sx, sy, 10 + s.size*16, brightness)
+      else {
+        ctx.globalAlpha = clamp(brightness)
+        ctx.fillRect(sx, sy, s.size, s.size)
+      }
+    }
+
+    // El puntero deja una estela corta. Un toque genera un frente de luz.
+    for (const wave of waves) {
+      ctx.globalAlpha = wave.alpha * .85
+      ctx.strokeStyle = '#7ce9ff'
+      ctx.lineWidth = 1 + wave.alpha
+      ctx.beginPath()
+      ctx.arc(wave.x, wave.y, wave.r, 0, tau)
+      ctx.stroke()
+      wave.r += dt * (radius + 150)
+      wave.alpha -= dt * 1.2
+    }
+    while (waves.length && waves[0].alpha <= 0) waves.shift()
+    for (const p of trail) {
+      light(flares[p.color], p.x, p.y, 3 + p.life*16, p.life)
+      p.x += p.vx * dt
+      p.y += p.vy * dt
+      p.life -= dt*1.65
+    }
+    while (trail.length && trail[0].life <= 0) trail.shift()
+    if (power > .01) light(flares[0], px, py, 86, power)
+    if (!motion.matches && visible && !document.hidden) frame = requestAnimationFrame(draw)
+  }
+  function sync() {
+    cancelAnimationFrame(frame)
+    last = 0
+    if (!visible || document.hidden) return
+    w = scene.clientWidth
+    h = scene.clientHeight
+    if (!w || !h) return
+    radius = Math.max(245, w*.456)
+    const scale = Math.min(2, devicePixelRatio)
+    canvas.width = Math.round(w * scale)
+    canvas.height = Math.round(h * scale)
+    ctx.setTransform(scale, 0, 0, scale, canvas.width/2, canvas.height/2)
+    disk ??= nebula(w < 600 ? 640 : 1024)
+    if (motion.matches) {
+      roby.classList.remove('happy')
+      hand.getAnimations().forEach(a => a.cancel())
+      active = false
+      power = 0
+      waves.length = trail.length = 0
+    }
+    frame = requestAnimationFrame(draw)
+  }
+  function point(e) {
+    const rect = scene.getBoundingClientRect()
+    px = e.clientX - rect.left - rect.width/2
+    py = e.clientY - rect.top - rect.height/2
+    if (!active) { x = px; y = py }
+    const over = Math.hypot(px, py) < roby.clientWidth * .46
+    if (over && (!near || !active) && !smileUntil) {
+      hand.animate([
+        { transform: 'none' },
+        { transform: 'translate(18px,-42px) rotate(15deg)' },
+        { transform: 'translate(10px,-46px) rotate(-12deg)' },
+        { transform: 'translate(18px,-42px) rotate(15deg)' },
+        { transform: 'none' }
+      ], { duration: 920, easing: 'ease-in-out' })
+      smileUntil = performance.now() + 920
+      roby.classList.add('happy')
+    }
+    near = over
+    touchUntil = 0
+    active = true
+  }
+  scene.addEventListener('pointermove', e => {
+    if (motion.matches || !e.isPrimary) return
+    point(e)
+    if (trail.length < 72) trail.push({ x: px, y: py, life: 1, color: trail.length % 3,
+      vx: (random()-.5)*95, vy: (random()-.5)*95 })
+  })
+  scene.addEventListener('pointerdown', e => {
+    if (motion.matches || !e.isPrimary || e.button !== 0) return
+    point(e)
+    if (waves.length < 3) waves.push({ x: px, y: py, r: 1, alpha: 1 })
+    if (near && trail.length < 100) {
+      smileUntil = performance.now() + 900
+      roby.classList.add('happy')
+      for (let i = 0; i < 32; i++) {
+        const a = i * tau / 32
+        const speed = 180 + random()*210
+        trail.push({ x: px, y: py, life: 1, color: i % 4,
+          vx: speed*Math.cos(a), vy: speed*Math.sin(a) })
+      }
+    }
+  })
+  for (const event of ['pointerleave', 'pointercancel', 'pointerup']) {
+    scene.addEventListener(event, e => {
+      if (event === 'pointercancel') active = false
+      else if (e.pointerType === 'touch') touchUntil = performance.now() + 530
+      else if (event === 'pointerleave') active = false
+    })
+  }
+  document.addEventListener('visibilitychange', sync)
+  motion.addEventListener('change', sync)
+  new ResizeObserver(sync).observe(scene)
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting
+    sync()
+  }).observe(scene)
+})()

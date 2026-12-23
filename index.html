@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/icon-180.png">
   <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=apoyo2">
+  <link rel="stylesheet" href="styles.css?v=galaxia1">
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -68,35 +68,36 @@
   <main id="contenido">
     <!-- ── Portada ─────────────────────────────────────────────────────── -->
     <section class="hero" id="inicio">
-      <!-- Roby en primer plano; detrás, tareas que se van completando y conversaciones. Todo decorativo. -->
       <div class="hero-scene reveal" aria-hidden="true">
-        <div class="scene-col scene-tasks">
-          <div class="task t1"><i class="task-ring"></i><span class="task-body"><b>Resumen del correo</b><span class="task-bar"><i></i></span></span></div>
-          <div class="task t2"><i class="task-ring"></i><span class="task-body"><b>Revisar facturas</b><span class="task-bar"><i></i></span></span></div>
-          <div class="task t3"><i class="task-ring"></i><span class="task-body"><b>Copia de seguridad</b><span class="task-bar"><i></i></span></span></div>
-        </div>
+        <canvas class="galaxy"></canvas>
         <div class="hero-roby">
           <svg class="roby" viewBox="0 0 120 120">
+            <defs>
+              <radialGradient id="visor" cx=".35" cy="0" r="1">
+                <stop stop-color="#214164"/><stop offset=".6" stop-color="#0b1930"/><stop offset="1" stop-color="#060e21"/>
+              </radialGradient>
+              <linearGradient id="rim" x2=".45" y2="1">
+                <stop stop-color="#dfffff"/><stop offset=".35" stop-color="#5effdf"/><stop offset=".8" stop-color="#40ccff"/><stop offset="1" stop-color="#7295ff"/>
+              </linearGradient>
+            </defs>
             <g class="roby-float">
               <ellipse class="roby-shadow" cx="60" cy="112" rx="26" ry="4"/>
               <path class="roby-antenna" d="M60 14v15" stroke="#5eead4" stroke-width="3.400" fill="none"/>
               <circle class="roby-bulb" cx="60" cy="11" r="4.600" fill="url(#roby-g)"/>
-              <rect x="22" y="26" width="76" height="68" rx="30" fill="#0a1a2c" stroke="url(#roby-g)" stroke-width="4.600"/>
-              <g class="roby-eyes" fill="url(#roby-g)">
-                <ellipse cx="46.500" cy="55" rx="6" ry="8.800"/>
-                <ellipse cx="73.500" cy="55" rx="6" ry="8.800"/>
+              <rect x="22" y="26" width="76" height="68" rx="30" fill="url(#visor)" stroke="url(#rim)" stroke-width="4.600"/>
+              <path d="M32 46 Q38 32 53 32 H69" stroke="white" opacity=".17" fill="none" stroke-linecap="round" stroke-width="2"/>
+              <g class="roby-face">
+                <g class="roby-eyes" fill="url(#roby-g)">
+                  <ellipse cx="46.500" cy="55" rx="6" ry="8.800"/>
+                  <ellipse cx="73.500" cy="55" rx="6" ry="8.800"/>
+                </g>
+                <path d="M52.500 69q7.500 8 15 0" fill="none" stroke="url(#roby-g)" stroke-width="3.600" stroke-linecap="round"/>
+                <path class="roby-smile" d="M40 57q6-12 13 0m14 0q6-12 13 0" fill="none" stroke="#7dfbe7" stroke-width="4" stroke-linecap="round"/>
               </g>
-              <path d="M52.500 69q7.500 8 15 0" fill="none" stroke="url(#roby-g)" stroke-width="3.600" stroke-linecap="round"/>
               <g class="roby-hand-l"><circle cx="30" cy="94" r="9" fill="url(#roby-g)" stroke="#071120" stroke-width="2.600"/><circle cx="27.500" cy="91" r="2.300" fill="#fff" fill-opacity=".6"/></g>
               <g class="roby-hand-r"><circle cx="90" cy="94" r="9" fill="url(#roby-g)" stroke="#071120" stroke-width="2.600"/><circle cx="87.500" cy="91" r="2.300" fill="#fff" fill-opacity=".6"/></g>
             </g>
           </svg>
-        </div>
-        <div class="scene-col scene-chats">
-          <div class="bubble me b1">Organiza mi semana</div>
-          <div class="bubble bot b2"><span class="typing"><i></i><i></i><i></i></span><span class="said">Hecho: plan por días</span></div>
-          <div class="bubble me b3">@Contable, ¿cuadra noviembre?</div>
-          <div class="bubble bot b4"><span class="typing"><i></i><i></i><i></i></span><span class="said">Sí, todo cuadra</span></div>
         </div>
       </div>
 
@@ -550,6 +551,6 @@
   </dialog>
 
   <script src="config.js?v=apoyo1"></script>
-  <script src="main.js?v=version1"></script>
+  <script src="main.js?v=galaxia1"></script>
 </body>
 </html>
