@@ -168,17 +168,24 @@
     $$('[data-amount]', support).forEach(link => {
       link.href = paypalLink(link.dataset.amount)
     })
+    const openSupport = () => {
+      form.reset()
+      amount.setCustomValidity('')
+      showOther(false)
+      if (!support.open) support.showModal()
+      support.scrollTop = 0
+    }
     $$('[data-donate]').forEach(link => {
       link.setAttribute('aria-haspopup', 'dialog')
       link.addEventListener('click', event => {
         event.preventDefault()
-        form.reset()
-        amount.setCustomValidity('')
-        showOther(false)
-        support.showModal()
-        support.scrollTop = 0
+        openSupport()
       })
     })
+    // La app enlaza a …/robybot/#donar: la ventana de apoyo sale ya abierta.
+    const fromLink = () => location.hash === '#donar' && openSupport()
+    window.addEventListener('hashchange', fromLink)
+    fromLink()
     other.addEventListener('click', () => showOther(form.hidden))
     amount.addEventListener('input', () => amount.setCustomValidity(''))
     form.addEventListener('submit', event => {
